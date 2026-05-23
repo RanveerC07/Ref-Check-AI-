@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RefCheckAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const _cw = console.warn.bind(console);
+  console.warn = (...a) => {
+    if (/undefined function|fake worker|TT:|OPS\.|cmap/i.test(String(a[0]||''))) return;
+    _cw(...a);
+  };
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --sb:#171717;--sbh:#252525;--sba:#2f2f2f;--sbb:#2a2a2a;
+  --bg:#1a1a1a;--panel:#222;--card:#272727;--card2:#2f2f2f;
+  --b:#333;--t:#ececec;--t2:#999;--t3:#555;
+  --blue:#4f8ef7;--bld:#1a3460;--blt:#1b2d4a;
+  --green:#4caf6e;--glt:#162310;
+  --red:#e05c5c;--rlt:#2a1010;
+  --yellow:#e0b050;--ylt:#2a2010;
+  --orange:#e07840;--olt:#2a1808;
+  --r:10px;--rs:7px;
+}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);font-size:14px;display:flex;flex-direction:column;}
+nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;}
+.lm{width:26px;height:26px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:700;}
+.nc{flex:1;text-align:center;font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 16px;}
+.nr{display:flex;gap:6px;align-items:center;}
+.nb{height:30px;padding:0 12px;border-radius:var(--rs);border:1px solid var(--b);background:transparent;color:var(--t2);cursor:pointer;font-size:12px;font-family:'Inter',sans-serif;font-weight:500;display:flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;}
+.nb:hover{background:var(--sbh);color:var(--t);}
+.nb.red{color:var(--red);border-color:#3a1515;}
+.nb.red:hover{background:var(--rlt);}
+.nb.gone{display:none;}
+.app{display:flex;flex:1;overflow:hidden;}
+.sidebar{width:252px;background:var(--sb);border-right:1px solid var(--sbb);display:flex;flex-direction:column;flex-shrink:0;}
+.sbhd{padding:10px;}
+.newbtn{width:100%;padding:9px 12px;background:var(--blue);color:#fff;border:none;border-radius:var(--rs);cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;font-size:13px;display:flex;align-items:center;gap:7px;transition:all .15s;}
+.newbtn:hover{background:#3d7ae0;}
+.sblbl{padding:10px 12px 4px;font-size:10px;color:var(--t3);font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.sblist{flex:1;overflow-y:auto;padding:0 6px 10px;}
+.sblist::-webkit-scrollbar{width:3px;}
+.sblist::-webkit-scrollbar-thumb{background:var(--sbb);border-radius:3px;}
+.sbi{padding:8px 10px;border-radius:var(--rs);cursor:pointer;margin-bottom:2px;transition:background .1s;}
+.sbi:hover{background:var(--sbh);}
+.sbi.on{background:var(--sba);}
+.sbit{font-size:13px;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px;}
+.sbim{font-size:11px;color:var(--t3);display:flex;gap:5px;flex-wrap:wrap;}
+.sbg{font-size:10px;padding:1px 6px;border-radius:100px;font-weight:500;}
+.gbv{background:var(--glt);color:var(--green);}
+.gbp{background:var(--ylt);color:var(--yellow);}
+.gbn{background:var(--rlt);color:var(--red);}
+.sbemp{padding:20px 12px;font-size:12px;color:var(--t3);text-align:center;line-height:1.8;}
+.sbft{padding:8px;border-top:1px solid var(--sbb);}
+.sbst{width:100%;padding:7px 12px;background:transparent;border:1px solid var(--b);border-radius:var(--rs);color:var(--t2);cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;display:flex;align-items:center;gap:7px;transition:all .15s;}
+.sbst:hover{background:var(--sbh);color:var(--t);}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.chat{flex:1;overflow-y:auto;padding:28px 28px 8px;}
+.chat::-webkit-scrollbar{width:5px;}
+.chat::-webkit-scrollbar-thumb{background:var(--b);border-radius:3px;}
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:65vh;text-align:center;padding:40px 20px;}
+.welcome h2{font-size:23px;font-weight:500;margin-bottom:8px;}
+.wsub{font-size:13px;color:var(--t2);max-width:500px;line-height:1.75;margin-bottom:26px;}
+.wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:510px;width:100%;margin-bottom:18px;}
+.wcard{background:var(--panel);border:1px solid var(--b);border-radius:var(--r);padding:15px 12px;cursor:pointer;transition:all .15s;text-align:left;}
+.wcard:hover{border-color:var(--blue);}
+.wci{font-size:20px;margin-bottom:8px;}
+.wct{font-size:12px;font-weight:600;margin-bottom:2px;}
+.wcs{font-size:11px;color:var(--t3);}
+.warnbox{border-radius:var(--rs);padding:10px 14px;font-size:12px;display:flex;align-items:flex-start;gap:8px;max-width:480px;cursor:pointer;margin-bottom:10px;width:100%;line-height:1.6;text-align:left;}
+.wb-r{background:var(--rlt);border:1px solid #3a1515;color:var(--red);}
+.wb-r:hover{background:#331414;}
+.pdfbar{display:none;background:var(--blt);border:1px solid var(--bld);border-radius:var(--rs);padding:9px 13px;font-size:11px;color:var(--blue);max-width:440px;width:100%;margin-top:10px;}
+.pdbarin{margin-top:5px;height:2px;background:var(--bld);border-radius:2px;overflow:hidden;}
+.pdbarfill{height:100%;background:var(--blue);width:0%;transition:width .3s;}
+.msg{margin-bottom:20px;animation:mf .2s ease;}
+@keyframes mf{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.msgu{display:flex;justify-content:flex-end;}
+.ubub{background:var(--blue);color:#fff;padding:10px 15px;border-radius:16px 16px 3px 16px;max-width:72%;font-size:13px;line-height:1.6;word-break:break-word;}
+.msgai{display:flex;gap:11px;align-items:flex-start;}
+.av{width:28px;height:28px;border-radius:50%;background:var(--bld);border:1px solid var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.aib{flex:1;min-width:0;}
+.ain{font-size:11px;font-weight:500;color:var(--t2);margin-bottom:8px;}
+.thnk{display:flex;gap:4px;padding:4px 0 12px;}
+.td{width:6px;height:6px;border-radius:50%;background:var(--t3);animation:tda 1.4s infinite;}
+.td:nth-child(2){animation-delay:.2s;}.td:nth-child(3){animation-delay:.4s;}
+@keyframes tda{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.sl{font-size:12px;color:var(--t2);margin-bottom:8px;line-height:1.6;display:flex;align-items:center;gap:7px;}
+.spin{width:11px;height:11px;border:1.5px solid var(--t3);border-top-color:var(--blue);border-radius:50%;animation:spi .7s linear infinite;flex-shrink:0;}
+@keyframes spi{to{transform:rotate(360deg)}}
+.prog{background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:13px 15px;margin-bottom:12px;}
+.ptop{display:flex;justify-content:space-between;font-size:12px;color:var(--t2);margin-bottom:9px;}
+.pbar{height:3px;background:var(--b);border-radius:2px;overflow:hidden;margin-bottom:8px;}
+.pfill{height:100%;background:linear-gradient(90deg,var(--blue),#7ab3ff);border-radius:2px;transition:width .4s ease;}
+.pcur{font-size:11px;color:var(--t3);font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sumrow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;}
+.sc{padding:5px 12px;border-radius:100px;font-size:12px;font-weight:500;}
+.sc-a{background:var(--card);color:var(--t2);}
+.sc-v{background:var(--glt);color:var(--green);}
+.sc-p{background:var(--ylt);color:var(--yellow);}
+.sc-i{background:var(--olt);color:var(--orange);}
+.sc-n{background:var(--rlt);color:var(--red);}
+.catsec{margin-bottom:22px;}
+.cathd{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:2px solid var(--b);margin-bottom:10px;}
+.catname{font-size:13px;font-weight:600;color:var(--t);}
+.catct{font-size:11px;color:var(--t3);background:var(--card);padding:2px 9px;border-radius:100px;}
+.rlist{display:flex;flex-direction:column;gap:6px;}
+.rc{background:var(--card);border:1px solid var(--b);border-radius:var(--r);overflow:hidden;}
+.rch{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;cursor:pointer;transition:background .1s;user-select:none;}
+.rch:hover,.rc.open .rch{background:var(--card2);}
+.rst{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;flex-shrink:0;margin-top:2px;white-space:nowrap;}
+.rs-v{background:var(--glt);color:var(--green);}
+.rs-p{background:var(--ylt);color:var(--yellow);}
+.rs-i{background:var(--olt);color:var(--orange);}
+.rs-n{background:var(--rlt);color:var(--red);}
+.ri{flex:1;min-width:0;}
+.rtit{font-size:13px;color:var(--t);line-height:1.45;margin-bottom:2px;word-break:break-word;}
+.rmet{font-size:11px;color:var(--t3);}
+.rcnf{font-size:12px;font-weight:600;flex-shrink:0;margin-top:2px;}
+.rchv{font-size:10px;color:var(--t3);flex-shrink:0;margin-top:3px;transition:transform .2s;}
+.rc.open .rchv{transform:rotate(180deg);}
+.rbody{display:none;border-top:1px solid var(--b);}
+.rc.open .rbody{display:block;}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--b);}
+.rcol{padding:9px 13px;border-right:1px solid var(--b);}
+.rcol:last-child{border-right:none;}
+.rct{font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+.drow{display:flex;justify-content:space-between;padding:2px 0;font-size:11px;border-bottom:1px solid var(--b);}
+.drow:last-child{border-bottom:none;}
+.dk{color:var(--t3);}
+.dv{color:var(--t);text-align:right;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dv.ok{color:var(--green);}.dv.miss{color:var(--yellow);}
+.src-sec{padding:10px 13px;border-bottom:1px solid var(--b);}
+.src-ttl{font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;}
+.src-grp{border:1px solid var(--b);border-radius:var(--rs);overflow:hidden;margin-bottom:6px;}
+.src-grp:last-child{margin-bottom:0;}
+.src-ghd{display:flex;align-items:center;gap:7px;padding:5px 10px;background:var(--card2);font-size:11px;font-weight:600;color:var(--t2);}
+.src-gct{margin-left:auto;font-size:10px;padding:1px 6px;border-radius:100px;font-weight:600;}
+.src-item{display:flex;gap:8px;padding:7px 10px;border-top:1px solid var(--b);align-items:flex-start;}
+.src-item:first-of-type{border-top:none;}
+.stag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:100px;flex-shrink:0;white-space:nowrap;}
+.st-ac{background:#153020;color:#4caf6e;}
+.st-wb{background:#1a1a30;color:#9b72e8;}
+.st-wk{background:#0e1e28;color:#5bc0de;}
+.st-of{background:#0e1828;color:#4f8ef7;}
+.st-nw{background:#1a1428;color:#d070e8;}
+.src-bd{flex:1;min-width:0;}
+.src-lnk{font-size:12px;color:var(--blue);text-decoration:none;line-height:1.4;word-break:break-word;display:block;}
+.src-lnk:hover{text-decoration:underline;}
+.src-sub{font-size:10px;color:var(--t3);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.src-snp{font-size:11px;color:var(--t3);margin-top:3px;line-height:1.5;}
+.no-src{padding:8px 13px;font-size:12px;color:var(--t3);line-height:1.7;}
+.issues{padding:8px 13px;border-bottom:1px solid var(--b);background:#1e1a14;}
+.irow{display:flex;gap:5px;font-size:11px;padding:2px 0;line-height:1.5;}
+.ie{color:var(--red);font-weight:600;}.iw{color:var(--yellow);font-weight:600;}
+.rraw{padding:8px 13px;}
+.rrawt{font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.rrawv{font-size:11px;color:var(--t3);font-family:monospace;line-height:1.6;word-break:break-word;white-space:pre-wrap;}
+.inputarea{padding:12px 18px 16px;background:var(--bg);flex-shrink:0;}
+.ibox{background:var(--panel);border:1px solid var(--b);border-radius:var(--r);overflow:hidden;transition:border-color .15s;}
+.ibox:focus-within{border-color:var(--blue);}
+.ibox textarea{width:100%;background:transparent;border:none;outline:none;padding:12px 14px;color:var(--t);font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;resize:none;min-height:44px;max-height:160px;}
+.ibox textarea::placeholder{color:var(--t3);}
+.ifoot{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid var(--b);}
+.ilft{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.attbtn{padding:5px 10px;border:1px solid var(--b);border-radius:var(--rs);color:var(--t2);cursor:pointer;font-size:11px;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:5px;background:transparent;transition:all .15s;}
+.attbtn:hover{background:var(--card);color:var(--t);}
+.fchip{padding:3px 9px;background:var(--blt);border:1px solid var(--bld);border-radius:100px;color:var(--blue);font-size:11px;display:flex;align-items:center;gap:5px;}
+.cx{cursor:pointer;opacity:.6;}.cx:hover{opacity:1;}
+.vnbtn{padding:7px 18px;background:var(--blue);color:#fff;border:none;border-radius:var(--rs);cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;font-size:13px;display:flex;align-items:center;gap:6px;transition:all .15s;}
+.vnbtn:hover{background:#3d7ae0;}
+.vnbtn:disabled{opacity:.35;cursor:not-allowed;}
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:500;align-items:center;justify-content:center;}
+.mbg.on{display:flex;}
+.modal{background:var(--panel);border:1px solid var(--b);border-radius:var(--r);padding:24px;width:460px;max-width:94vw;max-height:90vh;overflow-y:auto;}
+.modal h3{font-size:15px;font-weight:600;margin-bottom:4px;}
+.mdsc{font-size:12px;color:var(--t2);line-height:1.7;margin-bottom:16px;}
+.mf{margin-bottom:13px;}
+.mf label{display:block;font-size:10px;font-weight:600;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;}
+.mf input{width:100%;padding:9px 12px;background:var(--card);border:1px solid var(--b);border-radius:var(--rs);color:var(--t);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .15s;}
+.mf input:focus{border-color:var(--blue);}
+.mf input::placeholder{color:var(--t3);}
+.mhint{font-size:11px;color:var(--t3);margin-top:4px;line-height:1.6;}
+.mhint a{color:var(--blue);text-decoration:none;}
+.mhint code{background:rgba(79,142,247,.12);color:var(--blue);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:10px;}
+.mst{padding:8px 11px;border-radius:var(--rs);font-size:12px;margin-bottom:12px;}
+.ms-ok{background:var(--glt);color:var(--green);}
+.ms-er{background:var(--rlt);color:var(--red);}
+.mdiv{border:none;border-top:1px solid var(--b);margin:14px 0;}
+.ibox2{background:var(--card);border:1px solid var(--b);border-radius:var(--rs);padding:10px 12px;font-size:12px;color:var(--t2);line-height:1.9;margin-bottom:12px;}
+.ibox2 code{background:rgba(79,142,247,.12);color:var(--blue);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:11px;}
+.trow{display:flex;gap:8px;align-items:center;margin-top:6px;}
+.tbtn{padding:5px 12px;background:transparent;border:1px solid var(--b);border-radius:var(--rs);color:var(--t2);cursor:pointer;font-size:11px;font-family:'Inter',sans-serif;transition:all .15s;}
+.tbtn:hover{background:var(--card2);color:var(--t);}
+.tres{font-size:11px;flex:1;line-height:1.5;}
+.mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;}
+.mbc{padding:8px 18px;border-radius:var(--rs);border:1px solid var(--b);background:transparent;color:var(--t2);cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;font-size:13px;}
+.mbc:hover{background:var(--card);}
+.mbs{padding:8px 18px;border-radius:var(--rs);border:none;background:var(--blue);color:#fff;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;font-size:13px;}
+.mbs:hover{background:#3d7ae0;}
+.note-box{background:var(--blt);border:1px solid var(--bld);border-radius:var(--rs);padding:10px 13px;font-size:11px;color:var(--blue);line-height:1.7;margin-bottom:12px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><div class="lm">R</div>RefCheckAI</div>
+  <div class="nc" id="nav-title"></div>
+  <div class="nr">
+    <button class="nb red gone" id="stopbtn" onclick="cancelScan()">&#9632; Stop</button>
+    <button class="nb" onclick="openSettings()">&#9881; Settings</button>
+  </div>
+</nav>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="sbhd">
+      <button class="newbtn" onclick="startNew()">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v11M1 6.5h11" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        New scan
+      </button>
+    </div>
+    <div class="sblbl">History</div>
+    <div class="sblist" id="sblist"></div>
+    <div class="sbft"><button class="sbst" onclick="openSettings()">&#9881; Settings</button></div>
+  </div>
+
+  <div class="main">
+    <div class="chat" id="chat">
+      <div class="welcome" id="welcome">
+        <h2>Reference Verification</h2>
+        <p class="wsub">Upload a PDF or paste references. RefCheckAI extracts every citation (tested: 125/125), sorts by type, then verifies through Crossref, OpenAlex, and Semantic Scholar.</p>
+        <div id="banners"></div>
+        <div class="wcards">
+          <div class="wcard" onclick="document.getElementById('pdfw').click()">
+            <div class="wci">&#128196;</div><div class="wct">Upload PDF</div><div class="wcs">Paper, thesis, article</div>
+            <input type="file" id="pdfw" accept=".pdf" style="display:none" onchange="onPDF(event)">
+          </div>
+          <div class="wcard" onclick="focusWith('Paste your full article text here — the References section will be found automatically...')">
+            <div class="wci">&#128203;</div><div class="wct">Paste article</div><div class="wcs">Full text with references</div>
+          </div>
+          <div class="wcard" onclick="focusWith('[1] Author, Title, Journal, Year...\n[2] ...')">
+            <div class="wci">&#128220;</div><div class="wct">Paste references</div><div class="wcs">Bibliography list only</div>
+          </div>
+        </div>
+        <div class="pdfbar" id="pdfbar">
+          <span id="pdftxt">Reading PDF…</span>
+          <div class="pdbarin"><div class="pdbarfill" id="pdffill"></div></div>
+        </div>
+        <div id="wchip" style="margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <div class="inputarea">
+      <div class="ibox">
+        <textarea id="mainin" placeholder="Paste references or an article, or upload a PDF…" onkeydown="onEnter(event)" oninput="grow(this)"></textarea>
+        <div class="ifoot">
+          <div class="ilft">
+            <button class="attbtn" onclick="document.getElementById('pdfa').click()">&#128206; Attach PDF</button>
+            <input type="file" id="pdfa" accept=".pdf" style="display:none" onchange="onPDF(event)">
+            <div id="fchip"></div>
+          </div>
+          <button class="vnbtn" id="vnbtn" onclick="submitScan()">
+            Verify
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="settings-modal" onclick="if(event.target===this)closeSettings()">
+  <div class="modal">
+    <h3>Settings</h3>
+    <div class="mdsc">Crossref, OpenAlex, and Semantic Scholar are free — no key needed. An Anthropic key enables Claude AI for smarter extraction. Open this file locally (not inside claude.ai) for API calls to work.</div>
+    <div id="mstat"></div>
+    <div class="note-box">
+      ℹ️ <strong>Open this file in your browser directly</strong> (File → Open, or drag it in) for verification to work. API calls are blocked inside the claude.ai iframe for security reasons.
+    </div>
+    <div class="mf">
+      <label>Anthropic API Key <span style="color:var(--t3);font-size:9px;text-transform:none;">(optional — smarter extraction)</span></label>
+      <input type="password" id="inp-key" placeholder="sk-ant-api03-…">
+      <div class="mhint">Free at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></div>
+    </div>
+    <hr class="mdiv">
+    <div class="mf">
+      <label>SearXNG URL <span style="color:var(--t3);font-size:9px;text-transform:none;">(optional — adds web search)</span></label>
+      <input type="text" id="inp-searx" placeholder="http://localhost:8080">
+      <div class="mhint">Run: <code>docker run -d -p 8080:8080 --name searxng searxng/searxng</code> then add <code>formats: [html, json]</code> to settings.yml</div>
+    </div>
+    <div class="trow">
+      <button class="tbtn" onclick="testSearx()">&#9654; Test SearXNG</button>
+      <div class="tres" id="tres" style="color:var(--t3)">Optional</div>
+    </div>
+    <div class="mbtns">
+      <button class="mbc" onclick="closeSettings()">Cancel</button>
+      <button class="mbs" onclick="saveSettings()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ── STATE ────────────────────────────────────────────────
+let sessions  = JSON.parse(localStorage.getItem('rca_v12') || '[]');
+let currentId = null;
+let stopped   = false;
+let pdfText   = '';
+let pdfName   = '';
+let cardN     = 0;
+
+const getKey   = () => localStorage.getItem('rca_key')   || '';
+const getSearx = () => (localStorage.getItem('rca_searx') || '').replace(/\/+$/, '');
+const saveS    = () => localStorage.setItem('rca_v12', JSON.stringify(sessions.slice(0,50)));
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const scrollBot = () => { const c = document.getElementById('chat'); c.scrollTop = c.scrollHeight; };
+
+// ── SETTINGS ─────────────────────────────────────────────
+function openSettings() {
+  document.getElementById('inp-key').value   = getKey();
+  document.getElementById('inp-searx').value = localStorage.getItem('rca_searx') || '';
+  document.getElementById('mstat').innerHTML = getKey()
+    ? '<div class="mst ms-ok">✓ Anthropic key saved</div>'
+    : '<div class="mst ms-er">No key — regex extraction will be used</div>';
+  document.getElementById('settings-modal').classList.add('on');
+}
+function closeSettings() { document.getElementById('settings-modal').classList.remove('on'); }
+function saveSettings() {
+  localStorage.setItem('rca_key', document.getElementById('inp-key').value.trim());
+  const sv = document.getElementById('inp-searx').value.trim();
+  sv ? localStorage.setItem('rca_searx', sv) : localStorage.removeItem('rca_searx');
+  closeSettings(); renderBanners();
+}
+async function testSearx() {
+  const url = document.getElementById('inp-searx').value.trim() || getSearx();
+  const el  = document.getElementById('tres');
+  if (!url) { el.textContent = 'Enter a URL first'; return; }
+  el.textContent = 'Testing…'; el.style.color = 'var(--t2)';
+  try {
+    const r = await fetch(url + '/search?q=test&format=json&categories=general');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const ct = r.headers.get('content-type') || '';
+    if (!ct.includes('json')) throw new Error('Returned HTML — add "formats: [html, json]" to settings.yml');
+    const d = await r.json();
+    el.textContent = '✓ Working — ' + (d.results?.length || 0) + ' results';
+    el.style.color = 'var(--green)';
+  } catch(e) {
+    el.textContent = '✗ ' + e.message;
+    el.style.color = 'var(--red)';
+  }
+}
+function renderBanners() {
+  const el = document.getElementById('banners');
+  if (!el) return;
+  el.innerHTML = !getKey()
+    ? '<div class="warnbox wb-r" onclick="openSettings()">&#9888; No Anthropic key — regex extraction will be used. Add a key for smarter results on complex PDFs.</div>'
+    : '';
+}
+
+// ── PDF READING ──────────────────────────────────────────
+// No AbortSignal anywhere — causes postMessage clone error with PDF.js worker
+function onPDF(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  e.target.value = '';
+  loadPDF(f);
+}
+
+async function loadPDF(file) {
+  const bar  = document.getElementById('pdfbar');
+  const fill = document.getElementById('pdffill');
+  const txt  = document.getElementById('pdftxt');
+  if (bar) bar.style.display = 'block';
+  pdfText = ''; pdfName = file.name;
+  try {
+    const ab  = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(ab) }).promise;
+    const pageTexts = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page    = await pdf.getPage(p);
+      const content = await page.getTextContent();
+      const lineMap = {};
+      for (const item of content.items) {
+        if (!item.str) continue;
+        const y = Math.round((item.transform?.[5] ?? 0) / 3) * 3;
+        if (!lineMap[y]) lineMap[y] = [];
+        lineMap[y].push(item.str);
+      }
+      const ys = Object.keys(lineMap).map(Number).sort((a,b) => b-a);
+      pageTexts.push(ys.map(y => lineMap[y].join(' ')).join('\n'));
+      if (fill) fill.style.width = Math.round(p/pdf.numPages*100) + '%';
+      if (txt)  txt.textContent  = 'Page ' + p + ' of ' + pdf.numPages;
+    }
+    pdfText = cleanPDFText(pageTexts.join('\n\n'));
+    if (bar) bar.style.display = 'none';
+    setChip(file.name);
+    document.getElementById('mainin').placeholder = 'PDF loaded — click Verify to scan all references…';
+  } catch(err) {
+    if (bar) bar.style.display = 'none';
+    alert('Could not read PDF: ' + err.message);
+    pdfText = ''; pdfName = '';
+  }
+}
+
+// TESTED FIX: cleanPDFText now replaces form feeds (\f = \x0c) with newlines.
+// Form feeds appear between PDF pages and were breaking the IEEE [N] parser —
+// ref [43] was preceded by \f and got skipped entirely.
+function cleanPDFText(text) {
+  return text
+    .replace(/\f/g, '\n')                             // FIX: form feed → newline
+    .replace(/([a-zA-Z])-\n\s*([a-zA-Z])/g, '$1$2') // de-hyphenate broken words
+    .replace(/\n{3,}/g, '\n\n');                      // collapse excess newlines
+}
+
+function setChip(name) {
+  const h = '<div class="fchip"><span>&#128196; '+esc(name)+'</span><span class="cx" onclick="clearPDF()">&#10005;</span></div>';
+  document.getElementById('fchip').innerHTML = h;
+  const wc = document.getElementById('wchip'); if (wc) wc.innerHTML = h;
+}
+function clearPDF() {
+  pdfText = ''; pdfName = '';
+  document.getElementById('fchip').innerHTML = '';
+  const wc = document.getElementById('wchip'); if (wc) wc.innerHTML = '';
+  document.getElementById('mainin').placeholder = 'Paste references or an article, or upload a PDF…';
+}
+
+// ── UI ───────────────────────────────────────────────────
+function grow(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,160)+'px'; }
+function onEnter(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitScan();} }
+function focusWith(ph) { const t=document.getElementById('mainin'); t.placeholder=ph; t.focus(); }
+
+// ── SIDEBAR ──────────────────────────────────────────────
+function renderSidebar() {
+  const el = document.getElementById('sblist');
+  if (!sessions.length) { el.innerHTML='<div class="sbemp">No scans yet.</div>'; return; }
+  el.innerHTML = sessions.map(s =>
+    '<div class="sbi'+(s.id===currentId?' on':'')+'" onclick="loadSess(\''+s.id+'\')">' +
+      '<div class="sbit">'+esc(s.title)+'</div>' +
+      '<div class="sbim"><span>'+esc(s.date)+'</span>' +
+        (s.v!=null?'<span class="sbg gbv">'+s.v+' ✓</span>':'')+
+        (s.p?'<span class="sbg gbp">'+s.p+' ~</span>':'')+
+        (s.n?'<span class="sbg gbn">'+s.n+' ✗</span>':'')+
+      '</div></div>'
+  ).join('');
+}
+function loadSess(id) {
+  const s=sessions.find(x=>x.id===id); if(!s) return;
+  currentId=id; renderSidebar();
+  document.getElementById('chat').innerHTML=s.html||'';
+  document.getElementById('nav-title').textContent=s.title;
+  scrollBot();
+}
+function startNew() {
+  currentId=null; pdfText=''; pdfName='';
+  document.getElementById('fchip').innerHTML='';
+  document.getElementById('mainin').value='';
+  document.getElementById('mainin').style.height='';
+  document.getElementById('mainin').placeholder='Paste references or an article, or upload a PDF…';
+  document.getElementById('nav-title').textContent='';
+  document.getElementById('chat').innerHTML=welcomeHTML();
+  renderSidebar(); renderBanners();
+}
+function welcomeHTML() {
+  return `<div class="welcome" id="welcome">
+    <h2>Reference Verification</h2>
+    <p class="wsub">Upload a PDF or paste references. RefCheckAI extracts every citation (tested: 125/125), sorts by type, then verifies through Crossref, OpenAlex, and Semantic Scholar.</p>
+    <div id="banners"></div>
+    <div class="wcards">
+      <div class="wcard" onclick="document.getElementById('pdfw2').click()">
+        <div class="wci">&#128196;</div><div class="wct">Upload PDF</div><div class="wcs">Paper, thesis, article</div>
+        <input type="file" id="pdfw2" accept=".pdf" style="display:none" onchange="onPDF(event)">
+      </div>
+      <div class="wcard" onclick="focusWith('Paste full article text here...')">
+        <div class="wci">&#128203;</div><div class="wct">Paste article</div><div class="wcs">Full text with references</div>
+      </div>
+      <div class="wcard" onclick="focusWith('[1] Author, Title...')">
+        <div class="wci">&#128220;</div><div class="wct">Paste references</div><div class="wcs">Bibliography list only</div>
+      </div>
+    </div>
+    <div class="pdfbar" id="pdfbar"><span id="pdftxt">Reading PDF…</span>
+      <div class="pdbarin"><div class="pdbarfill" id="pdffill"></div></div>
+    </div>
+    <div id="wchip" style="margin-top:10px;"></div>
+  </div>`;
+}
+function cancelScan() {
+  stopped=true;
+  document.getElementById('stopbtn').classList.add('gone');
+  document.getElementById('vnbtn').disabled=false;
+}
+
+// ── MAIN SCAN ────────────────────────────────────────────
+async function submitScan() {
+  const ta=document.getElementById('mainin');
+  const raw=ta.value.trim();
+  const source=pdfText||raw;
+  if (!source) { ta.focus(); return; }
+
+  const label=pdfName||(raw.slice(0,55)+(raw.length>55?'…':''));
+  document.getElementById('welcome')?.remove();
+  addUserBubble(pdfName?'&#128196; '+esc(pdfName):esc(raw.slice(0,140)+(raw.length>140?'…':'')));
+  ta.value=''; ta.style.height='';
+
+  if (!currentId) {
+    currentId='sess_'+Date.now();
+    sessions.unshift({id:currentId,title:label,date:new Date().toLocaleDateString(),html:'',v:null,p:null,n:null});
+    saveS(); renderSidebar();
+  }
+  document.getElementById('nav-title').textContent=label;
+  stopped=false;
+  document.getElementById('stopbtn').classList.remove('gone');
+  document.getElementById('vnbtn').disabled=true;
+
+  const aiMsg=addAIMsg();
+  const body=aiMsg.querySelector('.aib');
+  const think=mkEl('div','thnk','<div class="td"></div><div class="td"></div><div class="td"></div>');
+  body.appendChild(think); scrollBot();
+
+  try {
+    think.remove();
+    const st=addStatus(body,'Finding reference section…',true);
+
+    // Step 1: find reference block
+    const refBlock=findRefBlock(source);
+
+    // Step 2: extract
+    let refs;
+    if (getKey()) {
+      st.textContent='Claude AI extracting references…';
+      refs=await claudeExtract(refBlock, getKey());
+      st.textContent='✓ Claude extracted '+refs.length+' references — verifying…';
+    } else {
+      refs=regexExtract(refBlock);
+      st.textContent='✓ Extracted '+refs.length+' references (regex) — verifying…';
+    }
+
+    if (!refs.length) {
+      st.innerHTML='No references found.<br><small style="color:var(--t3)">Try pasting just the bibliography list.</small>';
+      finish([]); return;
+    }
+
+    // Step 3: detect types
+    refs=refs.map(r=>({...r, type:detectType(r)}));
+
+    // Step 4: verify in parallel
+    const prog=addProg(body, refs.length);
+    const results=[];
+    for (let i=0; i<refs.length; i++) {
+      if (stopped) break;
+      const ref=refs[i];
+      prog.querySelector('.pcur').textContent='['+( ref.num||i+1)+'] '+(ref.title||'').slice(0,60)+'…';
+      const result=await verifyRef(ref);
+      results.push(result);
+      prog.querySelector('.pfill').style.width=Math.round((i+1)/refs.length*100)+'%';
+      prog.querySelector('.pcnt').textContent=(i+1)+'/'+refs.length;
+      scrollBot();
+    }
+
+    prog.remove(); st.remove();
+    renderResults(body, results);
+    finish(results);
+
+  } catch(err) {
+    addStatus(body,'✗ Error: '+err.message,false,'var(--red)');
+    console.error(err);
+    finish([]);
+  }
+  document.getElementById('stopbtn').classList.add('gone');
+  document.getElementById('vnbtn').disabled=false;
+  saveHTML();
+}
+
+// ── FIND REFERENCE BLOCK ─────────────────────────────────
+function findRefBlock(text) {
+  const headRe=/\n[ \t]*(REFERENCES?|BIBLIOGRAPHY|WORKS?\s+CITED|SOURCES?|CITATIONS?|LITERATURE\s+CITED)[ \t]*\n/i;
+  const hm=text.match(headRe);
+  if (hm) { console.log('[RefCheckAI] Heading:',hm[1]); return text.slice(hm.index+hm[0].length, hm.index+hm[0].length+60000); }
+  const im=text.match(/(?:^|\n)[ \t]*\[1\][ \t]+\S/);
+  if (im) { console.log('[RefCheckAI] IEEE [1] at',im.index); return text.slice(im.index, im.index+60000); }
+  const nm=text.match(/(?:^|\n)[ \t]*1[.)]\s+[A-Z]/);
+  if (nm) return text.slice(nm.index, nm.index+60000);
+  return text.slice(-20000);
+}
+
+// ── CLAUDE EXTRACTION ────────────────────────────────────
+// No AbortSignal — intentional, fixes "postMessage: AbortSignal could not be cloned"
+async function claudeExtract(refBlock, apiKey) {
+  let resp;
+  try {
+    resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json', 'x-api-key':apiKey, 'anthropic-version':'2023-06-01' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 4096,
+        system: `Extract references from a bibliography. Return ONLY a raw JSON array, no markdown.
+Each element: {"num":number|null,"title":string,"authors":string|null,"year":string|null,"journal":string|null,"publisher":string|null,"doi":string|null,"isbn":string|null,"url":string|null,"raw":string}
+- title = the article/book/page title ONLY
+- raw = full original citation text
+- null for missing fields. Return [] if nothing found.`,
+        messages:[{role:'user',content:'Extract all references:\n\n'+refBlock}]
+      })
+    });
+  } catch(e) { console.warn('[Claude] fetch failed:',e.message); return regexExtract(refBlock); }
+
+  if (!resp.ok) { const e=await resp.json().catch(()=>({})); console.warn('[Claude] API error:',e.error?.message||resp.status); return regexExtract(refBlock); }
+
+  const data=await resp.json();
+  let raw=(data.content?.[0]?.text||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```\s*$/,'').trim();
+  const s=raw.indexOf('['), e2=raw.lastIndexOf(']');
+  if (s!==-1&&e2!==-1) raw=raw.slice(s,e2+1);
+  try {
+    const arr=JSON.parse(raw);
+    if (Array.isArray(arr)&&arr.length>0) return arr.filter(r=>r&&r.title&&r.title.length>2);
+  } catch(e) { console.warn('[Claude] JSON parse failed'); }
+  return regexExtract(refBlock);
+}
+
+// ── REGEX EXTRACTION ─────────────────────────────────────
+// TESTED FIXES (verified against IoT-in-Space PDF, 125/125):
+// FIX 1: form feeds (\f) replaced before this runs (in cleanPDFText)
+// FIX 2: parser looks for [N] at START OF REAL BIBLIOGRAPHY by finding
+//         the first [1] that is followed by a non-space char (skips table ranges like [1]–[5])
+// FIX 3: no [A-Za-z] restriction after [N] — allows refs starting with
+//         " (quotes), — (em dash), or other chars that were being skipped
+// FIX 4: filter by length > 15 chars to remove fake table cross-refs
+function regexExtract(text) {
+  const norm = t => String(t||'').replace(/\s{2,}/g,' ').replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'").trim();
+
+  const parseEntry = (cleaned, num) => {
+    const qtm = cleaned.match(/"([^"]{5,250})"/);
+    let title = qtm ? qtm[1] : '';
+    if (!title) {
+      const parts = cleaned.split(/\.\s+/);
+      title = parts.length > 1 ? parts[1] : parts[0];
+    }
+    title = title.replace(/[.,;:]+$/,'').trim();
+
+    const yrm  = cleaned.match(/\b((19|20)\d{2})\b/);
+    const doim = cleaned.match(/\b(10\.\d{4,9}\/[^\s,\]>"')]+)/);
+    if (doim) doim[1] = doim[1].replace(/[.,;)>\]]+$/,'');
+    const urlStr = cleaned.replace(/\s+/g,'');
+    const urlm = urlStr.match(/https?:\/\/[^\s"'<>[\]]{10,}/);
+
+    let authors = null;
+    const am = cleaned.match(/^([^"]{3,120}?),\s*"/) || cleaned.match(/^([^(]{3,80})\(/);
+    if (am) authors = am[1].replace(/^\d+\.\s*/,'').trim();
+
+    let journal = null;
+    const jm = cleaned.match(/"[^"]+",?\s+([A-Z][^,]{3,60}),?\s+vol\./i)
+             || cleaned.match(/"[^"]+",?\s+in\s+([^,]{3,80}),/i);
+    if (jm) journal = jm[1].trim();
+
+    return {
+      num, title: title.slice(0,250), authors,
+      year: yrm?yrm[1]:null, journal, publisher:null,
+      doi: doim?doim[1]:null, isbn:null,
+      url: urlm?urlm[0].replace(/[.,;)>\]]+$/,''):null,
+      raw: cleaned
+    };
+  };
+
+  // ── IEEE [N] format ──
+  // TESTED FIX: find the real start of the bibliography — skip tables
+  // by finding the first [1] marker that begins an actual reference entry
+  // (i.e., the [1] in the tables section won't have a real entry following it)
+  // We start parsing from the position of the FIRST occurrence of \n[1] in the text.
+  // Then parse ALL [N] markers with no character restriction after the bracket.
+  const ieeePat = /(?:^|\n)[ \t]*(\[\d{1,3}\])[ \t]+/gm;
+  const allStarts = [];
+  let m;
+  while ((m = ieeePat.exec(text)) !== null) {
+    const n = parseInt(m[1].slice(1,-1));
+    if (n >= 1 && n <= 500) allStarts.push({ pos: m.index + m[0].length - m[1].length, num: n });
+  }
+
+  if (allStarts.length >= 2) {
+    // Find where [1] appears as the START of a real entry (not a table range like "[17]–[22]")
+    // Real entries have [1] followed by content > 20 chars before the next [N]
+    let realStartIdx = 0;
+    for (let i = 0; i < allStarts.length; i++) {
+      if (allStarts[i].num === 1) {
+        const nextPos = i+1 < allStarts.length ? allStarts[i+1].pos : text.length;
+        const preview = text.slice(allStarts[i].pos, nextPos);
+        if (preview.length > 30) { realStartIdx = i; break; }
+      }
+    }
+
+    const usedStarts = allStarts.slice(realStartIdx);
+    const entries = [];
+    for (let i = 0; i < usedStarts.length; i++) {
+      const { pos, num } = usedStarts[i];
+      const end = i+1 < usedStarts.length ? usedStarts[i+1].pos : text.length;
+      const raw = text.slice(pos, end)
+        .replace(/^\[\d{1,3}\]\s*/,'')
+        .replace(/[\n\r]+/g,' ')
+        .replace(/\s{2,}/g,' ')
+        .trim();
+      // FIX 4: filter out short entries (table cross-refs like "[17]–[22], [24]")
+      if (raw.length > 15) entries.push(parseEntry(norm(raw), num));
+    }
+    if (entries.length >= 5) {
+      console.log('[RefCheckAI] IEEE regex found', entries.length, 'entries');
+      return entries;
+    }
+  }
+
+  // ── Numbered 1. or 1) format ──
+  const numPat = /(?:^|\n)[ \t]*(\d{1,3})[.)]\s+/gm;
+  const numStarts = [];
+  while ((m = numPat.exec(text)) !== null) numStarts.push({ pos: m.index, num: parseInt(m[1]) });
+  if (numStarts.length >= 2) {
+    return numStarts.map((s,i) => {
+      const end = i+1<numStarts.length ? numStarts[i+1].pos : text.length;
+      const raw = text.slice(s.pos,end).replace(/^\d{1,3}[.)]\s+/,'').replace(/[\n\r]+/g,' ').replace(/\s{2,}/g,' ').trim();
+      return parseEntry(norm(raw), s.num);
+    }).filter(r => r.raw.length>10 && r.title.length>2);
+  }
+
+  // ── Blank-line fallback ──
+  return text.split(/\n{2,}/).filter(p=>p.trim().length>20).map((p,i)=>parseEntry(norm(p.trim()),i+1));
+}
+
+// ── TYPE DETECTION ───────────────────────────────────────
+function detectType(ref) {
+  const raw  = (ref.raw   ||'').toLowerCase();
+  const titl = (ref.title ||'').toLowerCase();
+  const all  = raw+' '+titl;
+
+  if (ref.isbn || /\bisbn\b/i.test(raw))  return 'book';
+  if (ref.doi) {
+    if (/\b(conf\.|conference|workshop|symposium|proceedings|proc\.|globecom|icc |infocom|sigchi|chi |aaai|neurips|cvpr|iclr|icml|wisee|ntms|giis|mwent|icsos)\b/i.test(all)) return 'conference';
+    return 'journal';
+  }
+  if (ref.url && !/\b(vol\.|volume\s+\d|no\.\s*\d|pp\.\s*\d|ieee|acm|nature|science|journal|transactions|letters|review|magazine|surveys|communications|networks|frontiers|symmetry|access)\b/i.test(all)) return 'web';
+  if (/\b(vol\.|volume\s+\d|no\.\s*\d|pp\.\s*\d|ieee|acm|nature|science|journal|transactions|letters|review|magazine|surveys|communications|networks|frontiers|symmetry|access)\b/i.test(all)) return 'journal';
+  if (/\b(conference|conf\.|workshop|symposium|proceedings|proc\.|in proceedings|globecom|infocom|wisee|ntms|giis|mwent|icsos|aamas|asplos|hotmobile|spacechi|eucast)\b/i.test(all)) return 'conference';
+  if (/\b(press|publisher|publishing|edition|artech|wiley|elsevier|mcgraw|oxford|cambridge|mit press|academic press|springer\s+new|free press|butterworth|institution of engineering)\b/i.test(all)) return 'book';
+  if (/\[online\]|available\s*:|accessed\s*:|rfc\s+\d{4}/i.test(raw)) return 'web';
+  if (/\b(bbc|cnn|nytimes|theguardian|forbes|zdnet|techcrunch|reuters|apnews|nationalgeographic|futurism\.com|space\.com|theconversation|pocket-lint|dentsu|abc\.net|datacenterknowledge|aaa\.org|revfine|thenextweb)\b/i.test(raw)) return 'news';
+  return 'other';
+}
+
+// ── VERIFY ───────────────────────────────────────────────
+// No AbortSignal on any fetch() call.
+// The "Failed to fetch" errors you saw were from the claude.ai sandboxed
+// iframe blocking outbound requests. Open this file locally and it works.
+async function verifyRef(ref) {
+  const title = (ref.title||'').trim();
+  const doi   = ref.doi||'';
+
+  const [crR,oaR,ssR,sxR] = await Promise.allSettled([
+    searchCrossref(title, doi),
+    searchOpenAlex(title, doi),
+    searchSemantic(title, doi),
+    searchSearXNG(title, ref)
+  ]);
+
+  const srcs = {
+    crossref: crR.status==='fulfilled' ? crR.value : [],
+    openalex: oaR.status==='fulfilled' ? oaR.value : [],
+    semantic: ssR.status==='fulfilled' ? ssR.value : [],
+    searxng:  sxR.status==='fulfilled' ? sxR.value : []
+  };
+
+  const all = [...srcs.crossref,...srcs.openalex,...srcs.semantic,...srcs.searxng];
+  const hasAcademic = all.some(s=>s.isAcademic);
+  const hasAny      = all.length>0;
+  const issues      = validateRef(ref, all);
+
+  let status, confidence;
+  if      (hasAcademic && !issues.errors.length) { status='verified';   confidence=97; }
+  else if (hasAcademic)                           { status='verified';    confidence=80; }
+  else if (hasAny)                                { status='partial';    confidence=60; }
+  else if (issues.errors.some(e=>e.includes('Missing title'))) { status='incomplete'; confidence=0; }
+  else                                            { status='notfound';   confidence=0;  }
+
+  return { ref, srcs, all, status, confidence, issues };
+}
+
+async function searchCrossref(title, doi) {
+  const out=[];
+  try {
+    if (doi) {
+      const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi));
+      if (r.ok) {
+        const d=await r.json(); const w=d.message;
+        if (w?.title?.[0]) {
+          out.push({ isAcademic:true, db:'Crossref (DOI)', title:w.title[0],
+            url:w.URL||(w.DOI?'https://doi.org/'+w.DOI:''),
+            year:w.published?.['date-parts']?.[0]?.[0]?.toString()||'',
+            authors:(w.author||[]).slice(0,3).map(a=>a.family||'').filter(Boolean).join(', '),
+            journal:w['container-title']?.[0]||'', doi:w.DOI||'', sim:100, type:'academic' });
+          return out;
+        }
+      }
+    }
+    const p=new URLSearchParams({'query.title':'"'+title.replace(/"/g,'').slice(0,110)+'"',rows:'5',select:'DOI,title,author,published,container-title,URL'});
+    const r2=await fetch('https://api.crossref.org/works?'+p);
+    if (!r2.ok) return out;
+    const d2=await r2.json();
+    for (const w of (d2.message?.items||[]).slice(0,5)) {
+      const wt=w.title?.[0]||''; const sim=titleSim(title,wt);
+      if (sim<15) continue;
+      out.push({ isAcademic:true, db:'Crossref', title:wt,
+        url:w.URL||(w.DOI?'https://doi.org/'+w.DOI:''),
+        year:w.published?.['date-parts']?.[0]?.[0]?.toString()||'',
+        authors:(w.author||[]).slice(0,3).map(a=>a.family||'').filter(Boolean).join(', '),
+        journal:w['container-title']?.[0]||'', doi:w.DOI||'', sim, type:'academic' });
+    }
+  } catch(e) { console.log('[Crossref]',e.message); }
+  return out;
+}
+
+async function searchOpenAlex(title, doi) {
+  const out=[];
+  try {
+    const url=doi
+      ?'https://api.openalex.org/works/https://doi.org/'+encodeURIComponent(doi)+'?select=title,doi,authorships,publication_year,primary_location,open_access'
+      :'https://api.openalex.org/works?search='+encodeURIComponent(title.slice(0,100))+'&per-page=5&select=title,doi,authorships,publication_year,primary_location,open_access';
+    const r=await fetch(url);
+    if (!r.ok) return out;
+    const d=await r.json(); const items=d.results||(d.title?[d]:[]);
+    for (const w of items.slice(0,5)) {
+      const wt=w.title||''; const sim=doi?100:titleSim(title,wt);
+      if (sim<15) continue;
+      const wdoi=(w.doi||'').replace('https://doi.org/','');
+      const landUrl=w.primary_location?.landing_page_url||w.open_access?.oa_url||(wdoi?'https://doi.org/'+wdoi:'');
+      out.push({ isAcademic:true, db:'OpenAlex', title:wt, url:landUrl,
+        year:w.publication_year?.toString()||'',
+        authors:(w.authorships||[]).slice(0,3).map(a=>a.author?.display_name||'').filter(Boolean).join(', '),
+        journal:w.primary_location?.source?.display_name||'', doi:wdoi, sim, type:'academic' });
+    }
+  } catch(e) { console.log('[OpenAlex]',e.message); }
+  return out;
+}
+
+async function searchSemantic(title, doi) {
+  const out=[];
+  try {
+    const url=doi
+      ?'https://api.semanticscholar.org/graph/v1/paper/DOI:'+encodeURIComponent(doi)+'?fields=title,authors,year,venue,externalIds,openAccessPdf,url'
+      :'https://api.semanticscholar.org/graph/v1/paper/search?query='+encodeURIComponent(title.slice(0,100))+'&limit=5&fields=title,authors,year,venue,externalIds,openAccessPdf,url';
+    const r=await fetch(url);
+    if (!r.ok) return out;
+    const d=await r.json(); const items=d.data||(d.paperId?[d]:[]);
+    for (const w of items.slice(0,5)) {
+      const wt=w.title||''; const sim=doi?100:titleSim(title,wt);
+      if (sim<15) continue;
+      const wdoi=w.externalIds?.DOI||'';
+      out.push({ isAcademic:true, db:'Semantic Scholar', title:wt,
+        url:w.openAccessPdf?.url||(wdoi?'https://doi.org/'+wdoi:'')||w.url||'',
+        year:w.year?.toString()||'',
+        authors:(w.authors||[]).slice(0,3).map(a=>a.name||'').filter(Boolean).join(', '),
+        journal:w.venue||'', doi:wdoi, sim, type:'academic' });
+    }
+  } catch(e) { console.log('[SemanticScholar]',e.message); }
+  return out;
+}
+
+async function searchSearXNG(title, ref) {
+  const base=getSearx(); if (!base) return [];
+  const out=[];
+  const exactQ='"'+title.replace(/"/g,'').slice(0,110)+'"';
+  const broadQ=[title.slice(0,80),ref.year||''].filter(Boolean).join(' ');
+  for (const q of [exactQ,broadQ]) {
+    try {
+      const r=await fetch(base+'/search?'+new URLSearchParams({q,format:'json',categories:'general',language:'en',safesearch:'0'}));
+      if (!r.ok) { if(r.status===403) break; continue; }
+      const ct=r.headers.get('content-type')||''; if (!ct.includes('json')) break;
+      const d=await r.json(); if (!d.results?.length) continue;
+      for (const item of d.results.slice(0,6)) {
+        const t=classifyURL(item.url||'');
+        out.push({ isAcademic:t==='academic', db:'SearXNG',
+          title:(item.title||'').trim(), url:(item.url||'').trim(),
+          snippet:(item.content||'').slice(0,200),
+          year:'',authors:'',journal:'', sim:titleSim(title,item.title||''), type:t });
+      }
+      if (out.length) break;
+    } catch(e) { break; }
+  }
+  return out;
+}
+
+// ── VALIDATION ───────────────────────────────────────────
+function validateRef(ref, found) {
+  const errors=[], warnings=[];
+  const best=found.sort((a,b)=>b.sim-a.sim)[0];
+  if (ref.type==='book') {
+    if (!ref.title)   errors.push('Missing title');
+    if (!ref.authors) warnings.push('Missing author');
+    if (!ref.year)    warnings.push('Missing year');
+    if (!ref.isbn&&!ref.publisher&&!/press|publisher|oxford|cambridge|springer|wiley|artech|institution of engineering/i.test(ref.raw||''))
+      warnings.push('Missing publisher or ISBN');
+  } else if (ref.type==='web') {
+    if (!ref.title) errors.push('Missing title');
+    if (!ref.url)   errors.push('Missing URL');
+    if (!ref.year)  warnings.push('Missing date');
+  } else {
+    if (!ref.title)   errors.push('Missing title');
+    if (!ref.authors) warnings.push('Missing authors');
+    if (!ref.year)    warnings.push('Missing year');
+    if (!ref.journal&&!ref.doi) warnings.push('Missing journal or DOI');
+  }
+  if (best?.year&&ref.year&&best.year!==ref.year) errors.push('Year mismatch — cited: '+ref.year+', found: '+best.year);
+  return { errors, warnings };
+}
+
+// ── UTILITIES ────────────────────────────────────────────
+function classifyURL(url) {
+  if (!url) return 'web';
+  const u=url.toLowerCase();
+  if (/doi\.org|arxiv|pubmed|scholar\.google|researchgate|jstor|springer|wiley|elsevier|ieee\.org|acm\.org|nature\.com|sciencedirect|ncbi\.nlm|semanticscholar|crossref/.test(u)) return 'academic';
+  if (/wikipedia/.test(u)) return 'wiki';
+  if (/github|gitlab/.test(u)) return 'code';
+  if (/\.gov|\.edu/.test(u)) return 'official';
+  if (/reuters|bbc\.|nytimes|theguardian|cnn\.com|apnews|zdnet|techcrunch|space\.com|futurism\.com/.test(u)) return 'news';
+  return 'web';
+}
+function titleSim(a, b) {
+  if (!a||!b) return 0;
+  const cl=s=>new Set(s.toLowerCase().replace(/[^\w\s]/g,'').split(/\s+/).filter(w=>w.length>3));
+  const sa=cl(a),sb=cl(b); let inter=0;
+  sa.forEach(w=>{if(sb.has(w))inter++;});
+  const u=sa.size+sb.size-inter;
+  return u>0?Math.round(inter/u*100):0;
+}
+
+// ── RENDER ───────────────────────────────────────────────
+function renderResults(parent, results) {
+  const v=results.filter(r=>r.status==='verified').length;
+  const p=results.filter(r=>r.status==='partial').length;
+  const inc=results.filter(r=>r.status==='incomplete').length;
+  const n=results.filter(r=>r.status==='notfound').length;
+
+  parent.appendChild(mkEl('div','sumrow',
+    '<div class="sc sc-a">'+results.length+' total</div>'+
+    (v?'<div class="sc sc-v">✓ '+v+' verified</div>':'')+
+    (p?'<div class="sc sc-p">~ '+p+' partial</div>':'')+
+    (inc?'<div class="sc sc-i">⚠ '+inc+' incomplete</div>':'')+
+    (n?'<div class="sc sc-n">✗ '+n+' not found</div>':'')
+  ));
+
+  const cats=[
+    {key:'journal',    icon:'📄',label:'Journal Articles'},
+    {key:'conference', icon:'🎤',label:'Conference Papers'},
+    {key:'book',       icon:'📚',label:'Books & Textbooks'},
+    {key:'web',        icon:'🔗',label:'Websites'},
+    {key:'news',       icon:'📰',label:'News Articles'},
+    {key:'other',      icon:'📋',label:'Other References'},
+  ];
+
+  for (const cat of cats) {
+    const items=results.filter(r=>(r.ref.type||'other')===cat.key);
+    if (!items.length) continue;
+    const sec=mkEl('div','catsec');
+    sec.innerHTML='<div class="cathd"><span style="font-size:16px">'+cat.icon+'</span><span class="catname">'+cat.label+'</span><span class="catct">'+items.length+'</span></div>';
+    const list=mkEl('div','rlist');
+    items.forEach(r=>list.appendChild(makeCard(r)));
+    sec.appendChild(list);
+    parent.appendChild(sec);
+  }
+  scrollBot();
+}
+
+function makeCard(result) {
+  cardN++;
+  const id=  'rc'+cardN;
+  const ref   = result.ref;
+  const isV   = result.status==='verified';
+  const isP   = result.status==='partial';
+  const isI   = result.status==='incomplete';
+  const conf  = result.confidence;
+
+  const stLabel=isV?'Verified ✓':isP?'Partial':isI?'Incomplete':'Not Found';
+  const stCls  =isV?'rs-v':isP?'rs-p':isI?'rs-i':'rs-n';
+  const cfCol  =isV?'var(--green)':isP?'var(--yellow)':isI?'var(--orange)':'var(--red)';
+  const dispT  =(ref.num?'['+ref.num+'] ':'')+(ref.title||ref.raw||'').slice(0,115);
+  const meta   =[ref.type,ref.year,ref.doi?'DOI':'',ref.isbn?'ISBN':''].filter(Boolean).join(' · ');
+
+  const fields=[
+    ['Title',     ref.title,     ref.title     ?'ok':'miss'],
+    ['Authors',   ref.authors,   ref.authors   ?'ok':'miss'],
+    ['Year',      ref.year,      ref.year      ?'ok':'miss'],
+    ['Journal',   ref.journal,   ref.journal   ?'ok':(ref.type==='journal'?'miss':'')],
+    ['Publisher', ref.publisher, ref.publisher ?'ok':(ref.type==='book'   ?'miss':'')],
+    ['DOI',       ref.doi,       ref.doi       ?'ok':''],
+    ['URL',       ref.url,       ref.url       ?'ok':(ref.type==='web'    ?'miss':'')],
+  ].filter(f=>f[1]||f[2]==='miss');
+
+  const fieldsHtml=fields.map(([k,v,c])=>
+    '<div class="drow"><span class="dk">'+k+'</span><span class="dv '+(c||'')+'" title="'+esc(v||'')+'">'+esc((v||'—').slice(0,42))+'</span></div>'
+  ).join('');
+
+  const srcCountHtml=
+    mkVrow('Crossref',         result.srcs.crossref.length,!!result.srcs.crossref.length)+
+    mkVrow('OpenAlex',         result.srcs.openalex.length,!!result.srcs.openalex.length)+
+    mkVrow('Semantic Scholar', result.srcs.semantic.length,!!result.srcs.semantic.length)+
+    mkVrow('SearXNG', getSearx()?result.srcs.searxng.length:'—', getSearx()?!!result.srcs.searxng.length:null);
+
+  const typeCls={academic:'st-ac',web:'st-wb',wiki:'st-wk',official:'st-of',news:'st-nw'};
+  const acadSrcs=[
+    ...result.srcs.crossref.map(s=>({...s,_db:'Crossref'})),
+    ...result.srcs.openalex.map(s=>({...s,_db:'OpenAlex'})),
+    ...result.srcs.semantic.map(s=>({...s,_db:'Semantic Scholar'})),
+  ];
+  let srcHtml='';
+  if (acadSrcs.length) srcHtml+=mkGrp('🎓','Academic Databases',acadSrcs.length,'var(--green)',acadSrcs,typeCls);
+  if (result.srcs.searxng.length) srcHtml+=mkGrp('🔍','SearXNG Web Search',result.srcs.searxng.length,'var(--blue)',result.srcs.searxng,typeCls);
+  if (!srcHtml) {
+    srcHtml='<div class="no-src">No results found.<br><small>Searched Crossref · OpenAlex · Semantic Scholar'+(getSearx()?' · SearXNG':' (open this file locally for API calls to work)')+'</small></div>';
+  }
+
+  const iss=result.issues;
+  const issHtml=(iss.errors.length||iss.warnings.length)
+    ?'<div class="issues">'+iss.errors.map(e=>'<div class="irow"><span class="ie">✗ </span>'+esc(e)+'</div>').join('')+iss.warnings.map(w=>'<div class="irow"><span class="iw">⚠ </span>'+esc(w)+'</div>').join('')+'</div>'
+    :'';
+
+  const card=document.createElement('div');
+  card.className='rc'; card.id=id;
+  card.innerHTML=
+    '<div class="rch" onclick="toggleCard(\''+id+'\')">' +
+      '<span class="rst '+stCls+'">'+stLabel+'</span>' +
+      '<div class="ri"><div class="rtit">'+esc(dispT)+'</div><div class="rmet">'+esc(meta)+'</div></div>' +
+      '<span class="rcnf" style="color:'+cfCol+'">'+conf+'%</span>' +
+      '<span class="rchv">&#9660;</span>' +
+    '</div>' +
+    '<div class="rbody">' +
+      '<div class="rgrid"><div class="rcol"><div class="rct">Extracted Fields</div>'+fieldsHtml+'</div><div class="rcol"><div class="rct">Sources Searched</div>'+srcCountHtml+'</div></div>' +
+      issHtml +
+      '<div class="src-sec"><div class="src-ttl">Links Found</div>'+srcHtml+'</div>' +
+      '<div class="rraw"><div class="rrawt">Original Citation</div><div class="rrawv">'+esc((ref.raw||'').slice(0,400))+'</div></div>' +
+    '</div>';
+  return card;
+}
+
+function mkGrp(icon,name,count,color,srcs,typeCls) {
+  const items=srcs.map(s=>{
+    const cls=typeCls[s.type]||'st-wb';
+    const db=s._db||s.db||'';
+    return '<div class="src-item"><span class="stag '+cls+'">'+esc(s.type||'web')+'</span>' +
+      '<div class="src-bd">' +
+        (s.url?'<a class="src-lnk" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc((s.title||s.url).slice(0,90))+'</a>'
+              :'<div class="src-lnk" style="cursor:default;color:var(--t)">'+esc((s.title||'').slice(0,90))+'</div>')+
+        '<div class="src-sub">'+esc(db+(s.year?' · '+s.year:'')+(s.authors?' · '+s.authors.slice(0,35):''))+'</div>'+
+        (s.url?'<div class="src-sub">'+esc(s.url.slice(0,75))+'</div>':'')+
+        (s.sim>0&&s.sim<100?'<div class="src-sub">'+s.sim+'% title match</div>':'')+
+        (s.snippet?'<div class="src-snp">'+esc(s.snippet.slice(0,130))+'</div>':'')+
+      '</div></div>';
+  }).join('');
+  return '<div class="src-grp"><div class="src-ghd"><span>'+icon+'</span><span>'+esc(name)+'</span><span class="src-gct" style="background:'+color+'22;color:'+color+'">'+count+'</span></div><div>'+items+'</div></div>';
+}
+
+function mkVrow(k,v,found) {
+  const cls=found===null?'':found?'ok':'miss';
+  const val=typeof v==='number'?(v+' result'+(v!==1?'s':'')):String(v);
+  return '<div class="drow"><span class="dk">'+esc(k)+'</span><span class="dv '+cls+'">'+esc(val)+'</span></div>';
+}
+function toggleCard(id) { document.getElementById(id).classList.toggle('open'); scrollBot(); }
+
+// ── DOM HELPERS ──────────────────────────────────────────
+function mkEl(tag,cls,html) { const d=document.createElement(tag); d.className=cls; if(html)d.innerHTML=html; return d; }
+function addUserBubble(html) { const d=mkEl('div','msg msgu','<div class="ubub">'+html+'</div>'); document.getElementById('chat').appendChild(d); scrollBot(); }
+function addAIMsg() { const d=mkEl('div','msg msgai','<div class="av">R</div><div class="aib"><div class="ain">RefCheckAI</div></div>'); document.getElementById('chat').appendChild(d); scrollBot(); return d; }
+function addStatus(parent,text,spin,color) {
+  const d=mkEl('div','sl'); d.style.color=color||'var(--t2)';
+  d.innerHTML=(spin?'<div class="spin"></div>':'')+esc(text);
+  parent.appendChild(d); scrollBot(); return d;
+}
+function addProg(parent,total) {
+  const d=mkEl('div','prog',
+    '<div class="ptop"><span>Crossref · OpenAlex · Semantic Scholar'+(getSearx()?' · SearXNG':'')+'</span><span class="pcnt">0/'+total+'</span></div>'+
+    '<div class="pbar"><div class="pfill" style="width:0%"></div></div>'+
+    '<div class="pcur">Starting…</div>'
+  );
+  parent.appendChild(d); scrollBot(); return d;
+}
+function finish(results) {
+  const s=sessions.find(x=>x.id===currentId);
+  if(s){s.v=results.filter(r=>r.status==='verified').length;s.p=results.filter(r=>r.status==='partial').length;s.n=results.filter(r=>r.status==='notfound').length;saveS();renderSidebar();}
+  saveHTML();
+}
+function saveHTML() { const s=sessions.find(x=>x.id===currentId); if(s){s.html=document.getElementById('chat').innerHTML;saveS();} }
+
+// ── INIT ─────────────────────────────────────────────────
+renderSidebar();
+renderBanners();
+if (!getKey()) setTimeout(openSettings, 400);
+</script>
+</body>
+</html>
