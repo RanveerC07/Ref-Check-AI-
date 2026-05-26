@@ -26,10 +26,14 @@
   --red:#e05c5c;--rlt:#2a1010;
   --yellow:#e0b050;--ylt:#2a2010;
   --orange:#e07840;--olt:#2a1808;
+  --purple:#9b72e8;--plt:#1e1030;
+  --teal:#40b8b0;--tlt:#0e2020;
   --r:10px;--rs:7px;
 }
 html,body{height:100%;overflow:hidden;}
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);font-size:14px;display:flex;flex-direction:column;}
+
+/* NAV */
 nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0;z-index:100;}
 .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;}
 .lm{width:26px;height:26px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:700;}
@@ -40,8 +44,12 @@ nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:
 .nb.red{color:var(--red);border-color:#3a1515;}
 .nb.red:hover{background:var(--rlt);}
 .nb.gone{display:none;}
+
+/* APP */
 .app{display:flex;flex:1;overflow:hidden;}
-.sidebar{width:252px;background:var(--sb);border-right:1px solid var(--sbb);display:flex;flex-direction:column;flex-shrink:0;}
+
+/* SIDEBAR */
+.sidebar{width:260px;background:var(--sb);border-right:1px solid var(--sbb);display:flex;flex-direction:column;flex-shrink:0;}
 .sbhd{padding:10px;}
 .newbtn{width:100%;padding:9px 12px;background:var(--blue);color:#fff;border:none;border-radius:var(--rs);cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;font-size:13px;display:flex;align-items:center;gap:7px;transition:all .15s;}
 .newbtn:hover{background:#3d7ae0;}
@@ -56,19 +64,23 @@ nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:
 .sbim{font-size:11px;color:var(--t3);display:flex;gap:5px;flex-wrap:wrap;}
 .sbg{font-size:10px;padding:1px 6px;border-radius:100px;font-weight:500;}
 .gbv{background:var(--glt);color:var(--green);}
-.gbp{background:var(--ylt);color:var(--yellow);}
+.gbr{background:var(--ylt);color:var(--yellow);}
 .gbn{background:var(--rlt);color:var(--red);}
 .sbemp{padding:20px 12px;font-size:12px;color:var(--t3);text-align:center;line-height:1.8;}
 .sbft{padding:8px;border-top:1px solid var(--sbb);}
 .sbst{width:100%;padding:7px 12px;background:transparent;border:1px solid var(--b);border-radius:var(--rs);color:var(--t2);cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;display:flex;align-items:center;gap:7px;transition:all .15s;}
 .sbst:hover{background:var(--sbh);color:var(--t);}
+
+/* MAIN */
 .main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
 .chat{flex:1;overflow-y:auto;padding:28px 28px 8px;}
 .chat::-webkit-scrollbar{width:5px;}
 .chat::-webkit-scrollbar-thumb{background:var(--b);border-radius:3px;}
+
+/* WELCOME */
 .welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:65vh;text-align:center;padding:40px 20px;}
 .welcome h2{font-size:23px;font-weight:500;margin-bottom:8px;}
-.wsub{font-size:13px;color:var(--t2);max-width:500px;line-height:1.75;margin-bottom:26px;}
+.wsub{font-size:13px;color:var(--t2);max-width:540px;line-height:1.75;margin-bottom:26px;}
 .wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:510px;width:100%;margin-bottom:18px;}
 .wcard{background:var(--panel);border:1px solid var(--b);border-radius:var(--r);padding:15px 12px;cursor:pointer;transition:all .15s;text-align:left;}
 .wcard:hover{border-color:var(--blue);}
@@ -81,6 +93,8 @@ nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:
 .pdfbar{display:none;background:var(--blt);border:1px solid var(--bld);border-radius:var(--rs);padding:9px 13px;font-size:11px;color:var(--blue);max-width:440px;width:100%;margin-top:10px;}
 .pdbarin{margin-top:5px;height:2px;background:var(--bld);border-radius:2px;overflow:hidden;}
 .pdbarfill{height:100%;background:var(--blue);width:0%;transition:width .3s;}
+
+/* MESSAGES */
 .msg{margin-bottom:20px;animation:mf .2s ease;}
 @keyframes mf{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .msgu{display:flex;justify-content:flex-end;}
@@ -96,74 +110,123 @@ nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:
 .sl{font-size:12px;color:var(--t2);margin-bottom:8px;line-height:1.6;display:flex;align-items:center;gap:7px;}
 .spin{width:11px;height:11px;border:1.5px solid var(--t3);border-top-color:var(--blue);border-radius:50%;animation:spi .7s linear infinite;flex-shrink:0;}
 @keyframes spi{to{transform:rotate(360deg)}}
+
+/* PIPELINE STEPS */
+.pipeline{background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;}
+.pipe-title{font-size:11px;font-weight:600;color:var(--t2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;}
+.pipe-steps{display:flex;flex-direction:column;gap:4px;}
+.pipe-step{display:flex;align-items:center;gap:8px;font-size:11px;padding:3px 0;}
+.ps-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;}
+.ps-done{background:var(--glt);color:var(--green);}
+.ps-active{background:var(--blt);color:var(--blue);}
+.ps-wait{background:var(--card2);color:var(--t3);}
+.ps-err{background:var(--rlt);color:var(--red);}
+.ps-label{color:var(--t2);}
+.ps-label.done{color:var(--t);}
+.ps-label.active{color:var(--blue);}
+
+/* PROGRESS */
 .prog{background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:13px 15px;margin-bottom:12px;}
 .ptop{display:flex;justify-content:space-between;font-size:12px;color:var(--t2);margin-bottom:9px;}
 .pbar{height:3px;background:var(--b);border-radius:2px;overflow:hidden;margin-bottom:8px;}
 .pfill{height:100%;background:linear-gradient(90deg,var(--blue),#7ab3ff);border-radius:2px;transition:width .4s ease;}
 .pcur{font-size:11px;color:var(--t3);font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sumrow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;}
-.sc{padding:5px 12px;border-radius:100px;font-size:12px;font-weight:500;}
-.sc-a{background:var(--card);color:var(--t2);}
-.sc-v{background:var(--glt);color:var(--green);}
-.sc-p{background:var(--ylt);color:var(--yellow);}
-.sc-i{background:var(--olt);color:var(--orange);}
-.sc-n{background:var(--rlt);color:var(--red);}
+
+/* SUMMARY STATS - spec §10 */
+.summary-card{background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:16px;margin-bottom:16px;}
+.sum-title{font-size:12px;font-weight:600;color:var(--t);margin-bottom:12px;}
+.sum-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.stat-box{background:var(--card2);border-radius:var(--rs);padding:10px;text-align:center;}
+.stat-num{font-size:22px;font-weight:600;margin-bottom:2px;}
+.stat-lbl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;}
+.sum-issues{border-top:1px solid var(--b);padding-top:10px;}
+.issue-title{font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.issue-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:100px;font-size:11px;margin:2px;background:var(--ylt);color:var(--yellow);}
+
+/* CATEGORY SECTIONS */
 .catsec{margin-bottom:22px;}
 .cathd{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:2px solid var(--b);margin-bottom:10px;}
-.catname{font-size:13px;font-weight:600;color:var(--t);}
+.catname{font-size:13px;font-weight:600;}
 .catct{font-size:11px;color:var(--t3);background:var(--card);padding:2px 9px;border-radius:100px;}
 .rlist{display:flex;flex-direction:column;gap:6px;}
+
+/* REF CARDS */
 .rc{background:var(--card);border:1px solid var(--b);border-radius:var(--r);overflow:hidden;}
 .rch{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;cursor:pointer;transition:background .1s;user-select:none;}
 .rch:hover,.rc.open .rch{background:var(--card2);}
+
+/* Status badges per spec: Verified / Partially Verified / Not Found / Likely Wrong / Needs Review */
 .rst{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;flex-shrink:0;margin-top:2px;white-space:nowrap;}
-.rs-v{background:var(--glt);color:var(--green);}
-.rs-p{background:var(--ylt);color:var(--yellow);}
-.rs-i{background:var(--olt);color:var(--orange);}
-.rs-n{background:var(--rlt);color:var(--red);}
+.rs-verified{background:var(--glt);color:var(--green);}
+.rs-partial{background:var(--blt);color:var(--blue);}
+.rs-notfound{background:var(--rlt);color:var(--red);}
+.rs-wrong{background:var(--ylt);color:var(--yellow);}
+.rs-review{background:var(--plt);color:var(--purple);}
+.rs-incomplete{background:var(--olt);color:var(--orange);}
+
 .ri{flex:1;min-width:0;}
 .rtit{font-size:13px;color:var(--t);line-height:1.45;margin-bottom:2px;word-break:break-word;}
 .rmet{font-size:11px;color:var(--t3);}
-.rcnf{font-size:12px;font-weight:600;flex-shrink:0;margin-top:2px;}
+.rcnf{font-size:11px;font-weight:600;flex-shrink:0;margin-top:2px;white-space:nowrap;}
 .rchv{font-size:10px;color:var(--t3);flex-shrink:0;margin-top:3px;transition:transform .2s;}
 .rc.open .rchv{transform:rotate(180deg);}
 .rbody{display:none;border-top:1px solid var(--b);}
 .rc.open .rbody{display:block;}
-.rgrid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--b);}
-.rcol{padding:9px 13px;border-right:1px solid var(--b);}
-.rcol:last-child{border-right:none;}
-.rct{font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
-.drow{display:flex;justify-content:space-between;padding:2px 0;font-size:11px;border-bottom:1px solid var(--b);}
-.drow:last-child{border-bottom:none;}
-.dk{color:var(--t3);}
-.dv{color:var(--t);text-align:right;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.dv.ok{color:var(--green);}.dv.miss{color:var(--yellow);}
-.src-sec{padding:10px 13px;border-bottom:1px solid var(--b);}
-.src-ttl{font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;}
-.src-grp{border:1px solid var(--b);border-radius:var(--rs);overflow:hidden;margin-bottom:6px;}
-.src-grp:last-child{margin-bottom:0;}
-.src-ghd{display:flex;align-items:center;gap:7px;padding:5px 10px;background:var(--card2);font-size:11px;font-weight:600;color:var(--t2);}
-.src-gct{margin-left:auto;font-size:10px;padding:1px 6px;border-radius:100px;font-weight:600;}
-.src-item{display:flex;gap:8px;padding:7px 10px;border-top:1px solid var(--b);align-items:flex-start;}
-.src-item:first-of-type{border-top:none;}
-.stag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:100px;flex-shrink:0;white-space:nowrap;}
-.st-ac{background:#153020;color:#4caf6e;}
-.st-wb{background:#1a1a30;color:#9b72e8;}
-.st-wk{background:#0e1e28;color:#5bc0de;}
-.st-of{background:#0e1828;color:#4f8ef7;}
-.st-nw{background:#1a1428;color:#d070e8;}
-.src-bd{flex:1;min-width:0;}
-.src-lnk{font-size:12px;color:var(--blue);text-decoration:none;line-height:1.4;word-break:break-word;display:block;}
-.src-lnk:hover{text-decoration:underline;}
-.src-sub{font-size:10px;color:var(--t3);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.src-snp{font-size:11px;color:var(--t3);margin-top:3px;line-height:1.5;}
-.no-src{padding:8px 13px;font-size:12px;color:var(--t3);line-height:1.7;}
-.issues{padding:8px 13px;border-bottom:1px solid var(--b);background:#1e1a14;}
-.irow{display:flex;gap:5px;font-size:11px;padding:2px 0;line-height:1.5;}
-.ie{color:var(--red);font-weight:600;}.iw{color:var(--yellow);font-weight:600;}
-.rraw{padding:8px 13px;}
-.rrawt{font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
-.rrawv{font-size:11px;color:var(--t3);font-family:monospace;line-height:1.6;word-break:break-word;white-space:pre-wrap;}
+
+/* CARD SECTIONS per spec §10 */
+/* Extracted citation */
+.card-sec{border-bottom:1px solid var(--b);}
+.card-sec:last-child{border-bottom:none;}
+.cs-hd{padding:7px 13px;background:var(--card2);font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;}
+
+/* Field grid */
+.fgrid{padding:8px 13px;display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.frow{display:flex;justify-content:space-between;padding:2px 0;font-size:11px;border-bottom:1px solid var(--b);}
+.frow:last-child{border-bottom:none;}
+.fk{color:var(--t3);}
+.fv{color:var(--t);text-align:right;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fv.ok{color:var(--green);}
+.fv.miss{color:var(--yellow);}
+.fv.bad{color:var(--red);}
+
+/* Completeness checklist per spec §9 */
+.checklist{padding:8px 13px;display:flex;flex-wrap:wrap;gap:5px;}
+.chk{display:flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:100px;}
+.chk-ok{background:var(--glt);color:var(--green);}
+.chk-miss{background:var(--rlt);color:var(--red);}
+.chk-warn{background:var(--ylt);color:var(--yellow);}
+
+/* Evidence links per spec §10 */
+.evidence{padding:8px 13px;display:flex;flex-direction:column;gap:5px;}
+.ev-item{display:flex;gap:8px;align-items:flex-start;}
+.ev-src{font-size:10px;font-weight:700;padding:2px 6px;border-radius:100px;flex-shrink:0;white-space:nowrap;}
+.ev-academic{background:#153020;color:#4caf6e;}
+.ev-web{background:#1a1a30;color:#9b72e8;}
+.ev-wiki{background:#0e1e28;color:#5bc0de;}
+.ev-official{background:#0e1828;color:#4f8ef7;}
+.ev-news{background:#1a1428;color:#d070e8;}
+.ev-body{flex:1;min-width:0;}
+.ev-lnk{font-size:12px;color:var(--blue);text-decoration:none;word-break:break-word;display:block;}
+.ev-lnk:hover{text-decoration:underline;}
+.ev-sub{font-size:10px;color:var(--t3);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ev-snip{font-size:11px;color:var(--t3);margin-top:2px;line-height:1.5;}
+.no-evidence{padding:8px 13px;font-size:12px;color:var(--t3);}
+
+/* Discrepancies per spec §9 accuracy */
+.discrepancies{padding:8px 13px;background:#1e1a14;}
+.disc-row{display:flex;gap:5px;font-size:11px;padding:2px 0;line-height:1.5;}
+.disc-err{color:var(--red);font-weight:600;}
+.disc-warn{color:var(--yellow);font-weight:600;}
+.disc-info{color:var(--blue);font-weight:600;}
+
+/* Canonical + suggested citation per spec §10 */
+.canonical{padding:8px 13px;}
+.can-lbl{font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.can-val{font-size:11px;color:var(--t);font-family:monospace;line-height:1.6;word-break:break-word;white-space:pre-wrap;}
+.can-val.suggested{color:var(--green);}
+.can-val.raw{color:var(--t3);}
+
+/* INPUT */
 .inputarea{padding:12px 18px 16px;background:var(--bg);flex-shrink:0;}
 .ibox{background:var(--panel);border:1px solid var(--b);border-radius:var(--r);overflow:hidden;transition:border-color .15s;}
 .ibox:focus-within{border-color:var(--blue);}
@@ -178,9 +241,11 @@ nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:
 .vnbtn{padding:7px 18px;background:var(--blue);color:#fff;border:none;border-radius:var(--rs);cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;font-size:13px;display:flex;align-items:center;gap:6px;transition:all .15s;}
 .vnbtn:hover{background:#3d7ae0;}
 .vnbtn:disabled{opacity:.35;cursor:not-allowed;}
+
+/* MODAL */
 .mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:500;align-items:center;justify-content:center;}
 .mbg.on{display:flex;}
-.modal{background:var(--panel);border:1px solid var(--b);border-radius:var(--r);padding:24px;width:460px;max-width:94vw;max-height:90vh;overflow-y:auto;}
+.modal{background:var(--panel);border:1px solid var(--b);border-radius:var(--r);padding:24px;width:480px;max-width:94vw;max-height:90vh;overflow-y:auto;}
 .modal h3{font-size:15px;font-weight:600;margin-bottom:4px;}
 .mdsc{font-size:12px;color:var(--t2);line-height:1.7;margin-bottom:16px;}
 .mf{margin-bottom:13px;}
@@ -206,7 +271,6 @@ nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:
 .mbc:hover{background:var(--card);}
 .mbs{padding:8px 18px;border-radius:var(--rs);border:none;background:var(--blue);color:#fff;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;font-size:13px;}
 .mbs:hover{background:#3d7ae0;}
-.note-box{background:var(--blt);border:1px solid var(--bld);border-radius:var(--rs);padding:10px 13px;font-size:11px;color:var(--blue);line-height:1.7;margin-bottom:12px;}
 </style>
 </head>
 <body>
@@ -236,18 +300,18 @@ nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:
   <div class="main">
     <div class="chat" id="chat">
       <div class="welcome" id="welcome">
-        <h2>Reference Verification</h2>
-        <p class="wsub">Upload a PDF or paste references. RefCheckAI extracts every citation (tested: 125/125), sorts by type, then verifies through Crossref, OpenAlex, and Semantic Scholar.</p>
+        <h2>RefCheckAI</h2>
+        <p class="wsub">Autonomous reference identification and verification. Extracts all citation types, classifies each one, searches authoritative sources, validates completeness and accuracy, and generates a full audit report.</p>
         <div id="banners"></div>
         <div class="wcards">
           <div class="wcard" onclick="document.getElementById('pdfw').click()">
             <div class="wci">&#128196;</div><div class="wct">Upload PDF</div><div class="wcs">Paper, thesis, article</div>
             <input type="file" id="pdfw" accept=".pdf" style="display:none" onchange="onPDF(event)">
           </div>
-          <div class="wcard" onclick="focusWith('Paste your full article text here — the References section will be found automatically...')">
-            <div class="wci">&#128203;</div><div class="wct">Paste article</div><div class="wcs">Full text with references</div>
+          <div class="wcard" onclick="focusWith('Paste article text here — bibliography will be auto-detected...')">
+            <div class="wci">&#128203;</div><div class="wct">Paste article</div><div class="wcs">Full text or HTML</div>
           </div>
-          <div class="wcard" onclick="focusWith('[1] Author, Title, Journal, Year...\n[2] ...')">
+          <div class="wcard" onclick="focusWith('[1] Author, Title, Journal, Year...')">
             <div class="wci">&#128220;</div><div class="wct">Paste references</div><div class="wcs">Bibliography list only</div>
           </div>
         </div>
@@ -281,24 +345,21 @@ nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:
 <div class="mbg" id="settings-modal" onclick="if(event.target===this)closeSettings()">
   <div class="modal">
     <h3>Settings</h3>
-    <div class="mdsc">Crossref, OpenAlex, and Semantic Scholar are free — no key needed. An Anthropic key enables Claude AI for smarter extraction. Open this file locally (not inside claude.ai) for API calls to work.</div>
+    <div class="mdsc">Crossref, OpenAlex, and Semantic Scholar are free — no key needed. An Anthropic key enables Claude AI for structured extraction per the spec (§5 second pass LLM).</div>
     <div id="mstat"></div>
-    <div class="note-box">
-      ℹ️ <strong>Open this file in your browser directly</strong> (File → Open, or drag it in) for verification to work. API calls are blocked inside the claude.ai iframe for security reasons.
-    </div>
     <div class="mf">
-      <label>Anthropic API Key <span style="color:var(--t3);font-size:9px;text-transform:none;">(optional — smarter extraction)</span></label>
+      <label>Anthropic API Key <span style="color:var(--t3);font-size:9px;text-transform:none;">(§5 LLM extraction)</span></label>
       <input type="password" id="inp-key" placeholder="sk-ant-api03-…">
       <div class="mhint">Free at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></div>
     </div>
     <hr class="mdiv">
     <div class="mf">
-      <label>SearXNG URL <span style="color:var(--t3);font-size:9px;text-transform:none;">(optional — adds web search)</span></label>
+      <label>SearXNG URL <span style="color:var(--t3);font-size:9px;text-transform:none;">(§7 multi-source connector)</span></label>
       <input type="text" id="inp-searx" placeholder="http://localhost:8080">
-      <div class="mhint">Run: <code>docker run -d -p 8080:8080 --name searxng searxng/searxng</code> then add <code>formats: [html, json]</code> to settings.yml</div>
+      <div class="mhint"><code>docker run -d -p 8080:8080 --name searxng searxng/searxng</code> then add <code>formats: [html, json]</code> to settings.yml</div>
     </div>
     <div class="trow">
-      <button class="tbtn" onclick="testSearx()">&#9654; Test SearXNG</button>
+      <button class="tbtn" onclick="testSearx()">&#9654; Test</button>
       <div class="tres" id="tres" style="color:var(--t3)">Optional</div>
     </div>
     <div class="mbtns">
@@ -311,27 +372,34 @@ nav{height:46px;background:var(--sb);border-bottom:1px solid var(--sbb);display:
 <script>
 'use strict';
 
-// ── STATE ────────────────────────────────────────────────
-let sessions  = JSON.parse(localStorage.getItem('rca_v12') || '[]');
+// ════════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════════
+let sessions  = JSON.parse(localStorage.getItem('rca_v13') || '[]');
 let currentId = null;
 let stopped   = false;
 let pdfText   = '';
 let pdfName   = '';
 let cardN     = 0;
 
+// §12 Data model: cache by DOI/ISBN/URL first, query second
+const searchCache = {};
+
 const getKey   = () => localStorage.getItem('rca_key')   || '';
 const getSearx = () => (localStorage.getItem('rca_searx') || '').replace(/\/+$/, '');
-const saveS    = () => localStorage.setItem('rca_v12', JSON.stringify(sessions.slice(0,50)));
+const saveS    = () => localStorage.setItem('rca_v13', JSON.stringify(sessions.slice(0,50)));
 const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const scrollBot = () => { const c = document.getElementById('chat'); c.scrollTop = c.scrollHeight; };
 
-// ── SETTINGS ─────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════
+// SETTINGS
+// ════════════════════════════════════════════════════════════
 function openSettings() {
   document.getElementById('inp-key').value   = getKey();
   document.getElementById('inp-searx').value = localStorage.getItem('rca_searx') || '';
   document.getElementById('mstat').innerHTML = getKey()
     ? '<div class="mst ms-ok">✓ Anthropic key saved</div>'
-    : '<div class="mst ms-er">No key — regex extraction will be used</div>';
+    : '<div class="mst ms-er">No key — regex extraction will be used (§5 first pass only)</div>';
   document.getElementById('settings-modal').classList.add('on');
 }
 function closeSettings() { document.getElementById('settings-modal').classList.remove('on'); }
@@ -351,30 +419,23 @@ async function testSearx() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const ct = r.headers.get('content-type') || '';
     if (!ct.includes('json')) throw new Error('Returned HTML — add "formats: [html, json]" to settings.yml');
-    const d = await r.json();
-    el.textContent = '✓ Working — ' + (d.results?.length || 0) + ' results';
+    const d  = await r.json();
+    el.textContent = '✓ Working — ' + (d.results?.length||0) + ' results';
     el.style.color = 'var(--green)';
-  } catch(e) {
-    el.textContent = '✗ ' + e.message;
-    el.style.color = 'var(--red)';
-  }
+  } catch(e) { el.textContent = '✗ ' + e.message; el.style.color = 'var(--red)'; }
 }
 function renderBanners() {
   const el = document.getElementById('banners');
   if (!el) return;
   el.innerHTML = !getKey()
-    ? '<div class="warnbox wb-r" onclick="openSettings()">&#9888; No Anthropic key — regex extraction will be used. Add a key for smarter results on complex PDFs.</div>'
+    ? '<div class="warnbox wb-r" onclick="openSettings()">&#9888; No Anthropic key — regex extraction will be used. Add a key for LLM structured parsing (§5).</div>'
     : '';
 }
 
-// ── PDF READING ──────────────────────────────────────────
-// No AbortSignal anywhere — causes postMessage clone error with PDF.js worker
-function onPDF(e) {
-  const f = e.target.files[0];
-  if (!f) return;
-  e.target.value = '';
-  loadPDF(f);
-}
+// ════════════════════════════════════════════════════════════
+// §3 INGESTION — PDF reading (no AbortSignal anywhere)
+// ════════════════════════════════════════════════════════════
+function onPDF(e) { const f = e.target.files[0]; if (!f) return; e.target.value=''; loadPDF(f); }
 
 async function loadPDF(file) {
   const bar  = document.getElementById('pdfbar');
@@ -387,10 +448,11 @@ async function loadPDF(file) {
     const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(ab) }).promise;
     const pageTexts = [];
     for (let p = 1; p <= pdf.numPages; p++) {
-      const page    = await pdf.getPage(p);
-      const content = await page.getTextContent();
+      const page = await pdf.getPage(p);
+      const tc   = await page.getTextContent();
+      // Group items by Y coordinate to reconstruct reading order
       const lineMap = {};
-      for (const item of content.items) {
+      for (const item of tc.items) {
         if (!item.str) continue;
         const y = Math.round((item.transform?.[5] ?? 0) / 3) * 3;
         if (!lineMap[y]) lineMap[y] = [];
@@ -398,13 +460,14 @@ async function loadPDF(file) {
       }
       const ys = Object.keys(lineMap).map(Number).sort((a,b) => b-a);
       pageTexts.push(ys.map(y => lineMap[y].join(' ')).join('\n'));
-      if (fill) fill.style.width = Math.round(p/pdf.numPages*100) + '%';
-      if (txt)  txt.textContent  = 'Page ' + p + ' of ' + pdf.numPages;
+      if (fill) fill.style.width = Math.round(p/pdf.numPages*100)+'%';
+      if (txt)  txt.textContent  = 'Page '+p+' of '+pdf.numPages;
     }
-    pdfText = cleanPDFText(pageTexts.join('\n\n'));
+    // §3 Store provenance: join pages, clean artifacts
+    pdfText = cleanRawText(pageTexts.join('\n\n'));
     if (bar) bar.style.display = 'none';
     setChip(file.name);
-    document.getElementById('mainin').placeholder = 'PDF loaded — click Verify to scan all references…';
+    document.getElementById('mainin').placeholder = 'PDF loaded — click Verify to run the full pipeline…';
   } catch(err) {
     if (bar) bar.style.display = 'none';
     alert('Could not read PDF: ' + err.message);
@@ -412,14 +475,13 @@ async function loadPDF(file) {
   }
 }
 
-// TESTED FIX: cleanPDFText now replaces form feeds (\f = \x0c) with newlines.
-// Form feeds appear between PDF pages and were breaking the IEEE [N] parser —
-// ref [43] was preceded by \f and got skipped entirely.
-function cleanPDFText(text) {
+// Clean raw extracted text — fixes form feeds, de-hyphenates words
+function cleanRawText(text) {
   return text
-    .replace(/\f/g, '\n')                             // FIX: form feed → newline
+    .replace(/\f/g, '\n')                            // form feed → newline
+    .replace(/\x0c/g, '\n')                          // also as hex
     .replace(/([a-zA-Z])-\n\s*([a-zA-Z])/g, '$1$2') // de-hyphenate broken words
-    .replace(/\n{3,}/g, '\n\n');                      // collapse excess newlines
+    .replace(/\n{3,}/g, '\n\n');                     // collapse excess blank lines
 }
 
 function setChip(name) {
@@ -434,12 +496,16 @@ function clearPDF() {
   document.getElementById('mainin').placeholder = 'Paste references or an article, or upload a PDF…';
 }
 
-// ── UI ───────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════
+// UI HELPERS
+// ════════════════════════════════════════════════════════════
 function grow(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,160)+'px'; }
 function onEnter(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitScan();} }
 function focusWith(ph) { const t=document.getElementById('mainin'); t.placeholder=ph; t.focus(); }
 
-// ── SIDEBAR ──────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════
+// SIDEBAR
+// ════════════════════════════════════════════════════════════
 function renderSidebar() {
   const el = document.getElementById('sblist');
   if (!sessions.length) { el.innerHTML='<div class="sbemp">No scans yet.</div>'; return; }
@@ -447,9 +513,9 @@ function renderSidebar() {
     '<div class="sbi'+(s.id===currentId?' on':'')+'" onclick="loadSess(\''+s.id+'\')">' +
       '<div class="sbit">'+esc(s.title)+'</div>' +
       '<div class="sbim"><span>'+esc(s.date)+'</span>' +
-        (s.v!=null?'<span class="sbg gbv">'+s.v+' ✓</span>':'')+
-        (s.p?'<span class="sbg gbp">'+s.p+' ~</span>':'')+
-        (s.n?'<span class="sbg gbn">'+s.n+' ✗</span>':'')+
+        (s.v!=null?'<span class="sbg gbv">'+s.v+'✓</span>':'')+
+        (s.r?'<span class="sbg gbr">'+s.r+'~</span>':'')+
+        (s.n?'<span class="sbg gbn">'+s.n+'✗</span>':'')+
       '</div></div>'
   ).join('');
 }
@@ -472,16 +538,16 @@ function startNew() {
 }
 function welcomeHTML() {
   return `<div class="welcome" id="welcome">
-    <h2>Reference Verification</h2>
-    <p class="wsub">Upload a PDF or paste references. RefCheckAI extracts every citation (tested: 125/125), sorts by type, then verifies through Crossref, OpenAlex, and Semantic Scholar.</p>
+    <h2>RefCheckAI</h2>
+    <p class="wsub">Autonomous reference identification and verification. Extracts all citation types, classifies each one, searches authoritative sources, validates completeness and accuracy, and generates a full audit report.</p>
     <div id="banners"></div>
     <div class="wcards">
       <div class="wcard" onclick="document.getElementById('pdfw2').click()">
         <div class="wci">&#128196;</div><div class="wct">Upload PDF</div><div class="wcs">Paper, thesis, article</div>
         <input type="file" id="pdfw2" accept=".pdf" style="display:none" onchange="onPDF(event)">
       </div>
-      <div class="wcard" onclick="focusWith('Paste full article text here...')">
-        <div class="wci">&#128203;</div><div class="wct">Paste article</div><div class="wcs">Full text with references</div>
+      <div class="wcard" onclick="focusWith('Paste article text here...')">
+        <div class="wci">&#128203;</div><div class="wct">Paste article</div><div class="wcs">Full text or HTML</div>
       </div>
       <div class="wcard" onclick="focusWith('[1] Author, Title...')">
         <div class="wci">&#128220;</div><div class="wct">Paste references</div><div class="wcs">Bibliography list only</div>
@@ -499,21 +565,24 @@ function cancelScan() {
   document.getElementById('vnbtn').disabled=false;
 }
 
-// ── MAIN SCAN ────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════
+// MAIN PIPELINE — §11 Agent Orchestration
+// Steps: Extract → Classify → Parse → SearchRoute → Retrieve → Match → Validate → Report
+// ════════════════════════════════════════════════════════════
 async function submitScan() {
-  const ta=document.getElementById('mainin');
-  const raw=ta.value.trim();
-  const source=pdfText||raw;
+  const ta     = document.getElementById('mainin');
+  const raw    = ta.value.trim();
+  const source = pdfText || raw;
   if (!source) { ta.focus(); return; }
 
-  const label=pdfName||(raw.slice(0,55)+(raw.length>55?'…':''));
+  const label = pdfName || (raw.slice(0,55)+(raw.length>55?'…':''));
   document.getElementById('welcome')?.remove();
-  addUserBubble(pdfName?'&#128196; '+esc(pdfName):esc(raw.slice(0,140)+(raw.length>140?'…':'')));
+  addUserBubble(pdfName ? '&#128196; '+esc(pdfName) : esc(raw.slice(0,140)+(raw.length>140?'…':'')));
   ta.value=''; ta.style.height='';
 
   if (!currentId) {
     currentId='sess_'+Date.now();
-    sessions.unshift({id:currentId,title:label,date:new Date().toLocaleDateString(),html:'',v:null,p:null,n:null});
+    sessions.unshift({id:currentId,title:label,date:new Date().toLocaleDateString(),html:'',v:null,r:null,n:null});
     saveS(); renderSidebar();
   }
   document.getElementById('nav-title').textContent=label;
@@ -521,136 +590,167 @@ async function submitScan() {
   document.getElementById('stopbtn').classList.remove('gone');
   document.getElementById('vnbtn').disabled=true;
 
-  const aiMsg=addAIMsg();
-  const body=aiMsg.querySelector('.aib');
-  const think=mkEl('div','thnk','<div class="td"></div><div class="td"></div><div class="td"></div>');
+  const aiMsg = addAIMsg();
+  const body  = aiMsg.querySelector('.aib');
+  const think = mkEl('div','thnk','<div class="td"></div><div class="td"></div><div class="td"></div>');
   body.appendChild(think); scrollBot();
 
   try {
     think.remove();
-    const st=addStatus(body,'Finding reference section…',true);
 
-    // Step 1: find reference block
-    const refBlock=findRefBlock(source);
+    // Show pipeline steps per spec §11
+    const pipeline = addPipeline(body);
 
-    // Step 2: extract
+    // ── §11 Step 1: ExtractReferencesTool ──────────────────
+    setPipeStep(pipeline, 0, 'active', 'Extracting references…');
+    const refBlock = findRefBlock(source);      // §4 A: bibliography detector
+    const urlRefs  = extractURLs(source);       // §4 C: URL detector
+
     let refs;
     if (getKey()) {
-      st.textContent='Claude AI extracting references…';
-      refs=await claudeExtract(refBlock, getKey());
-      st.textContent='✓ Claude extracted '+refs.length+' references — verifying…';
+      refs = await claudeExtract(refBlock, getKey()); // §5 second pass LLM
     } else {
-      refs=regexExtract(refBlock);
-      st.textContent='✓ Extracted '+refs.length+' references (regex) — verifying…';
+      refs = regexExtract(refBlock);            // §5 first pass regex
     }
 
+    // Merge URL refs that weren't found in bibliography
+    const existingURLs = new Set(refs.map(r => r.url).filter(Boolean));
+    for (const u of urlRefs) {
+      if (!existingURLs.has(u.url)) refs.push(u);
+    }
+
+    setPipeStep(pipeline, 0, 'done', 'Extracted '+refs.length+' references');
+
     if (!refs.length) {
-      st.innerHTML='No references found.<br><small style="color:var(--t3)">Try pasting just the bibliography list.</small>';
+      setPipeStep(pipeline, 0, 'err', 'No references found');
       finish([]); return;
     }
 
-    // Step 3: detect types
-    refs=refs.map(r=>({...r, type:detectType(r)}));
+    // ── §11 Step 2: ClassifyReferenceTool ──────────────────
+    setPipeStep(pipeline, 1, 'active', 'Classifying reference types…');
+    refs = refs.map(r => ({ ...r, type: classifyType(r) }));    // §4, §5
+    setPipeStep(pipeline, 1, 'done', 'Types classified');
 
-    // Step 4: verify in parallel
-    const prog=addProg(body, refs.length);
-    const results=[];
-    for (let i=0; i<refs.length; i++) {
+    // ── §11 Step 3: ParseReferenceTool ─────────────────────
+    setPipeStep(pipeline, 2, 'active', 'Parsing & normalizing fields…');
+    refs = refs.map(r => normalizeRef(r));  // §5 normalize
+    setPipeStep(pipeline, 2, 'done', 'Fields parsed & normalized');
+
+    // ── §11 Steps 4-6: Search + Match + Rerank ─────────────
+    setPipeStep(pipeline, 3, 'active', 'Searching authoritative sources…');
+    const prog    = addProg(body, refs.length);
+    const results = [];
+
+    for (let i = 0; i < refs.length; i++) {
       if (stopped) break;
-      const ref=refs[i];
-      prog.querySelector('.pcur').textContent='['+( ref.num||i+1)+'] '+(ref.title||'').slice(0,60)+'…';
-      const result=await verifyRef(ref);
+      const ref = refs[i];
+      prog.querySelector('.pcur').textContent =
+        '['+(ref.num||i+1)+'] '+(ref.title||'').slice(0,55)+'…';
+
+      // §6 SearchToolRouter: route by type + identifiers
+      // §7 CandidateRetrievalTools: run connectors
+      // §8 MatchAndRerankTool: score candidates
+      const result = await runPipeline(ref);
       results.push(result);
-      prog.querySelector('.pfill').style.width=Math.round((i+1)/refs.length*100)+'%';
-      prog.querySelector('.pcnt').textContent=(i+1)+'/'+refs.length;
+      prog.querySelector('.pfill').style.width = Math.round((i+1)/refs.length*100)+'%';
+      prog.querySelector('.pcnt').textContent  = (i+1)+'/'+refs.length;
       scrollBot();
     }
 
-    prog.remove(); st.remove();
-    renderResults(body, results);
+    setPipeStep(pipeline, 3, 'done', 'Sources searched & matched');
+
+    // ── §11 Step 7: ValidateTool ────────────────────────────
+    setPipeStep(pipeline, 4, 'active', 'Validating completeness & accuracy…');
+    // Validation already done in runPipeline
+    setPipeStep(pipeline, 4, 'done', 'Validation complete');
+
+    // ── §11 Step 8: ReportWriterTool ────────────────────────
+    setPipeStep(pipeline, 5, 'active', 'Generating audit report…');
+    prog.remove();
+    renderReport(body, results);     // §10 human-auditable report
+    setPipeStep(pipeline, 5, 'done', 'Report ready');
+
     finish(results);
 
   } catch(err) {
-    addStatus(body,'✗ Error: '+err.message,false,'var(--red)');
+    addStatus(body, '✗ Pipeline error: '+err.message, false, 'var(--red)');
     console.error(err);
     finish([]);
   }
+
   document.getElementById('stopbtn').classList.add('gone');
   document.getElementById('vnbtn').disabled=false;
   saveHTML();
 }
 
-// ── FIND REFERENCE BLOCK ─────────────────────────────────
+// ════════════════════════════════════════════════════════════
+// §4 A — FIND REFERENCE BLOCK (bibliography detector)
+// Handles multiple "References" headings in tables by taking the one
+// that is followed by the most content
+// ════════════════════════════════════════════════════════════
 function findRefBlock(text) {
-  const headRe=/\n[ \t]*(REFERENCES?|BIBLIOGRAPHY|WORKS?\s+CITED|SOURCES?|CITATIONS?|LITERATURE\s+CITED)[ \t]*\n/i;
-  const hm=text.match(headRe);
-  if (hm) { console.log('[RefCheckAI] Heading:',hm[1]); return text.slice(hm.index+hm[0].length, hm.index+hm[0].length+60000); }
-  const im=text.match(/(?:^|\n)[ \t]*\[1\][ \t]+\S/);
-  if (im) { console.log('[RefCheckAI] IEEE [1] at',im.index); return text.slice(im.index, im.index+60000); }
-  const nm=text.match(/(?:^|\n)[ \t]*1[.)]\s+[A-Z]/);
-  if (nm) return text.slice(nm.index, nm.index+60000);
+  const headRe = /\n[ \t]*(REFERENCES?|BIBLIOGRAPHY|WORKS?\s+CITED|SOURCES?|CITATIONS?|LITERATURE\s+CITED)[ \t]*\n/gi;
+  let bestBlock = null, bestLen = 0;
+  let m;
+  while ((m = headRe.exec(text)) !== null) {
+    const block = text.slice(m.index + m[0].length, m.index + m[0].length + 80000);
+    if (block.length > bestLen) { bestLen = block.length; bestBlock = block; }
+  }
+  if (bestBlock) { console.log('[RefCheckAI] Found heading, block length:', bestLen); return bestBlock; }
+
+  // Try IEEE [1] at start of line
+  const im = text.match(/(?:^|\n)[ \t]*\[1\][ \t]+\S/);
+  if (im) { console.log('[RefCheckAI] Found IEEE [1]'); return text.slice(im.index, im.index+80000); }
+
+  const nm = text.match(/(?:^|\n)[ \t]*1[.)]\s+[A-Z]/);
+  if (nm) return text.slice(nm.index, nm.index+80000);
+
+  console.log('[RefCheckAI] No heading — using last 20000 chars');
   return text.slice(-20000);
 }
 
-// ── CLAUDE EXTRACTION ────────────────────────────────────
-// No AbortSignal — intentional, fixes "postMessage: AbortSignal could not be cloned"
-async function claudeExtract(refBlock, apiKey) {
-  let resp;
-  try {
-    resp = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type':'application/json', 'x-api-key':apiKey, 'anthropic-version':'2023-06-01' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 4096,
-        system: `Extract references from a bibliography. Return ONLY a raw JSON array, no markdown.
-Each element: {"num":number|null,"title":string,"authors":string|null,"year":string|null,"journal":string|null,"publisher":string|null,"doi":string|null,"isbn":string|null,"url":string|null,"raw":string}
-- title = the article/book/page title ONLY
-- raw = full original citation text
-- null for missing fields. Return [] if nothing found.`,
-        messages:[{role:'user',content:'Extract all references:\n\n'+refBlock}]
-      })
-    });
-  } catch(e) { console.warn('[Claude] fetch failed:',e.message); return regexExtract(refBlock); }
-
-  if (!resp.ok) { const e=await resp.json().catch(()=>({})); console.warn('[Claude] API error:',e.error?.message||resp.status); return regexExtract(refBlock); }
-
-  const data=await resp.json();
-  let raw=(data.content?.[0]?.text||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```\s*$/,'').trim();
-  const s=raw.indexOf('['), e2=raw.lastIndexOf(']');
-  if (s!==-1&&e2!==-1) raw=raw.slice(s,e2+1);
-  try {
-    const arr=JSON.parse(raw);
-    if (Array.isArray(arr)&&arr.length>0) return arr.filter(r=>r&&r.title&&r.title.length>2);
-  } catch(e) { console.warn('[Claude] JSON parse failed'); }
-  return regexExtract(refBlock);
+// §4 C — URL DETECTOR: extract raw URLs from anywhere in text
+function extractURLs(text) {
+  const urls = [];
+  const urlRe = /https?:\/\/[^\s"'<>[\](){},;]+/g;
+  let m;
+  while ((m = urlRe.exec(text)) !== null) {
+    const url = m[0].replace(/[.,;)>\]]+$/, '');
+    if (url.length > 15 && !urls.find(u => u.url === url)) {
+      urls.push({
+        num: null, raw: url, title: '', authors: null,
+        year: null, journal: null, publisher: null,
+        doi: null, isbn: null, url, type: 'web',
+        source_context: 'url_detector'
+      });
+    }
+  }
+  return urls;
 }
 
-// ── REGEX EXTRACTION ─────────────────────────────────────
-// TESTED FIXES (verified against IoT-in-Space PDF, 125/125):
-// FIX 1: form feeds (\f) replaced before this runs (in cleanPDFText)
-// FIX 2: parser looks for [N] at START OF REAL BIBLIOGRAPHY by finding
-//         the first [1] that is followed by a non-space char (skips table ranges like [1]–[5])
-// FIX 3: no [A-Za-z] restriction after [N] — allows refs starting with
-//         " (quotes), — (em dash), or other chars that were being skipped
-// FIX 4: filter by length > 15 chars to remove fake table cross-refs
+// ════════════════════════════════════════════════════════════
+// §5 FIRST PASS — REGEX EXTRACTION
+// Handles IEEE [N], numbered 1./1), and blank-line blocks
+// FIX: takes the block with most entries (avoids table preamble issue)
+// ════════════════════════════════════════════════════════════
 function regexExtract(text) {
-  const norm = t => String(t||'').replace(/\s{2,}/g,' ').replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'").trim();
+  const norm = t => String(t||'')
+    .replace(/\s{2,}/g,' ').replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'").trim();
 
+  // §5 first pass: regex for strong identifiers
   const parseEntry = (cleaned, num) => {
-    const qtm = cleaned.match(/"([^"]{5,250})"/);
-    let title = qtm ? qtm[1] : '';
-    if (!title) {
-      const parts = cleaned.split(/\.\s+/);
-      title = parts.length > 1 ? parts[1] : parts[0];
-    }
+    const qtm  = cleaned.match(/"([^"]{5,250})"/);
+    let title  = qtm ? qtm[1] : '';
+    if (!title) { const parts = cleaned.split(/\.\s+/); title = parts.length>1?parts[1]:parts[0]; }
     title = title.replace(/[.,;:]+$/,'').trim();
 
-    const yrm  = cleaned.match(/\b((19|20)\d{2})\b/);
-    const doim = cleaned.match(/\b(10\.\d{4,9}\/[^\s,\]>"')]+)/);
-    if (doim) doim[1] = doim[1].replace(/[.,;)>\]]+$/,'');
-    const urlStr = cleaned.replace(/\s+/g,'');
-    const urlm = urlStr.match(/https?:\/\/[^\s"'<>[\]]{10,}/);
+    // Strong identifier extraction (§5 DOI, ISBN, arXiv, PMID, URL)
+    const doim  = cleaned.match(/\b(10\.\d{4,9}\/[^\s,\]>"')]+)/);
+    const arxiv = cleaned.match(/arXiv:(\d{4}\.\d{4,5})/i);
+    const pmid  = cleaned.match(/PMID[:\s]+(\d{5,8})/i);
+    const isbn  = cleaned.match(/(?:ISBN[-: ]*)?(97[89][-\s]?\d[-\s]?\d{3}[-\s]?\d{5}[-\s]?\d|\d{9}[\dX])/i);
+    const urlm  = cleaned.replace(/\s+/g,'').match(/https?:\/\/[^\s"'<>[\]]{10,}/);
+    const yrm   = cleaned.match(/\b((19|20)\d{2})\b/);
 
     let authors = null;
     const am = cleaned.match(/^([^"]{3,120}?),\s*"/) || cleaned.match(/^([^(]{3,80})\(/);
@@ -662,229 +762,447 @@ function regexExtract(text) {
     if (jm) journal = jm[1].trim();
 
     return {
-      num, title: title.slice(0,250), authors,
+      num, raw:cleaned, title:title.slice(0,250), authors,
       year: yrm?yrm[1]:null, journal, publisher:null,
-      doi: doim?doim[1]:null, isbn:null,
-      url: urlm?urlm[0].replace(/[.,;)>\]]+$/,''):null,
-      raw: cleaned
+      doi:   doim  ? doim[1].replace(/[.,;)>\]]+$/,'') : null,
+      arxiv: arxiv ? arxiv[1] : null,
+      pmid:  pmid  ? pmid[1]  : null,
+      isbn:  isbn  ? isbn[0].replace(/[-\s]/g,'') : null,
+      url:   urlm  ? urlm[0].replace(/[.,;)>\]]+$/,'') : null,
+      source_context: 'bibliography'
     };
   };
 
-  // ── IEEE [N] format ──
-  // TESTED FIX: find the real start of the bibliography — skip tables
-  // by finding the first [1] marker that begins an actual reference entry
-  // (i.e., the [1] in the tables section won't have a real entry following it)
-  // We start parsing from the position of the FIRST occurrence of \n[1] in the text.
-  // Then parse ALL [N] markers with no character restriction after the bracket.
+  // IEEE [N] — take the run that starts with [1] and has the most entries
   const ieeePat = /(?:^|\n)[ \t]*(\[\d{1,3}\])[ \t]+/gm;
   const allStarts = [];
   let m;
   while ((m = ieeePat.exec(text)) !== null) {
     const n = parseInt(m[1].slice(1,-1));
-    if (n >= 1 && n <= 500) allStarts.push({ pos: m.index + m[0].length - m[1].length, num: n });
+    if (n >= 1 && n <= 500) allStarts.push({ pos: m.start+m[0].length-m[1].length||m.index+m[0].length-m[1].length, num: n });
+  }
+  // Fix: use m.index not m.start
+  const ieeeStarts2 = [];
+  const ieeePat2 = /(?:^|\n)[ \t]*(\[\d{1,3}\])[ \t]+/gm;
+  while ((m = ieeePat2.exec(text)) !== null) {
+    const n = parseInt(m[1].slice(1,-1));
+    if (n >= 1 && n <= 500) ieeeStarts2.push({ pos: m.index+m[0].length-m[1].length, num: n });
   }
 
-  if (allStarts.length >= 2) {
-    // Find where [1] appears as the START of a real entry (not a table range like "[17]–[22]")
-    // Real entries have [1] followed by content > 20 chars before the next [N]
-    let realStartIdx = 0;
-    for (let i = 0; i < allStarts.length; i++) {
-      if (allStarts[i].num === 1) {
-        const nextPos = i+1 < allStarts.length ? allStarts[i+1].pos : text.length;
-        const preview = text.slice(allStarts[i].pos, nextPos);
-        if (preview.length > 30) { realStartIdx = i; break; }
+  if (ieeeStarts2.length >= 2) {
+    // Find best starting [1]: the [1] that has the most entries after it
+    let bestStart = 0, bestCount = 0;
+    for (let i = 0; i < ieeeStarts2.length; i++) {
+      if (ieeeStarts2[i].num === 1) {
+        // Count sequential entries from this [1]
+        let count = 0, seq = 1;
+        for (let j = i; j < ieeeStarts2.length; j++) {
+          if (ieeeStarts2[j].num === seq) { count++; seq++; }
+          else if (ieeeStarts2[j].num < seq) continue; // skip duplicates
+          else break;
+        }
+        if (count > bestCount) { bestCount = count; bestStart = i; }
       }
     }
 
-    const usedStarts = allStarts.slice(realStartIdx);
+    const used = ieeeStarts2.slice(bestStart);
     const entries = [];
-    for (let i = 0; i < usedStarts.length; i++) {
-      const { pos, num } = usedStarts[i];
-      const end = i+1 < usedStarts.length ? usedStarts[i+1].pos : text.length;
-      const raw = text.slice(pos, end)
-        .replace(/^\[\d{1,3}\]\s*/,'')
-        .replace(/[\n\r]+/g,' ')
-        .replace(/\s{2,}/g,' ')
-        .trim();
-      // FIX 4: filter out short entries (table cross-refs like "[17]–[22], [24]")
-      if (raw.length > 15) entries.push(parseEntry(norm(raw), num));
+    for (let i = 0; i < used.length; i++) {
+      const end = i+1<used.length ? used[i+1].pos : text.length;
+      const raw = text.slice(used[i].pos, end)
+        .replace(/^\[\d{1,3}\]\s*/,'').replace(/[\n\r]+/g,' ').replace(/\s{2,}/g,' ').trim();
+      if (raw.length > 15) entries.push(parseEntry(norm(raw), used[i].num));
     }
     if (entries.length >= 5) {
-      console.log('[RefCheckAI] IEEE regex found', entries.length, 'entries');
+      console.log('[RefCheckAI] IEEE regex:', entries.length, 'entries');
       return entries;
     }
   }
 
-  // ── Numbered 1. or 1) format ──
+  // Numbered 1. / 1)
   const numPat = /(?:^|\n)[ \t]*(\d{1,3})[.)]\s+/gm;
   const numStarts = [];
-  while ((m = numPat.exec(text)) !== null) numStarts.push({ pos: m.index, num: parseInt(m[1]) });
+  while ((m = numPat.exec(text)) !== null) numStarts.push({pos:m.index,num:parseInt(m[1])});
   if (numStarts.length >= 2) {
     return numStarts.map((s,i) => {
-      const end = i+1<numStarts.length ? numStarts[i+1].pos : text.length;
+      const end = i+1<numStarts.length?numStarts[i+1].pos:text.length;
       const raw = text.slice(s.pos,end).replace(/^\d{1,3}[.)]\s+/,'').replace(/[\n\r]+/g,' ').replace(/\s{2,}/g,' ').trim();
       return parseEntry(norm(raw), s.num);
     }).filter(r => r.raw.length>10 && r.title.length>2);
   }
 
-  // ── Blank-line fallback ──
+  // Blank-line fallback
   return text.split(/\n{2,}/).filter(p=>p.trim().length>20).map((p,i)=>parseEntry(norm(p.trim()),i+1));
 }
 
-// ── TYPE DETECTION ───────────────────────────────────────
-function detectType(ref) {
+// ════════════════════════════════════════════════════════════
+// §5 SECOND PASS — LLM STRUCTURED EXTRACTION
+// Constrained: returns null for unknown, no hallucination
+// ════════════════════════════════════════════════════════════
+async function claudeExtract(refBlock, apiKey) {
+  let resp;
+  try {
+    resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      // No AbortSignal — fixes postMessage clone error with PDF.js worker
+      headers: { 'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 4096,
+        system: `You are a citation parser. Extract every reference from the bibliography section provided.
+Return ONLY a raw JSON array — no markdown, no code fences, no preamble.
+For each reference:
+{"num":number|null,"title":string,"authors":string|null,"year":string|null,
+ "journal":string|null,"publisher":string|null,"doi":string|null,
+ "isbn":string|null,"arxiv":string|null,"pmid":string|null,"url":string|null,
+ "volume":string|null,"issue":string|null,"pages":string|null,"raw":string}
+Rules:
+- title = the article/book/page title ONLY (not authors, not journal)
+- raw = the complete original citation verbatim
+- Use null for any field you cannot find with certainty — never invent data
+- If you are unsure of a field, use null
+- Return [] if no references found`,
+        messages:[{role:'user',content:'Extract all references:\n\n'+refBlock}]
+      })
+    });
+  } catch(e) { console.warn('[Claude] fetch failed — using regex'); return regexExtract(refBlock); }
+
+  if (!resp.ok) {
+    const e = await resp.json().catch(()=>({}));
+    console.warn('[Claude] API error:', e.error?.message||resp.status, '— using regex');
+    return regexExtract(refBlock);
+  }
+
+  const data = await resp.json();
+  let raw = (data.content?.[0]?.text||'').trim()
+    .replace(/^```(?:json)?\s*/i,'').replace(/\s*```\s*$/,'').trim();
+  const s = raw.indexOf('['), e2 = raw.lastIndexOf(']');
+  if (s!==-1&&e2!==-1) raw = raw.slice(s,e2+1);
+  try {
+    const arr = JSON.parse(raw);
+    if (Array.isArray(arr)&&arr.length>0) return arr.filter(r=>r&&r.title&&r.title.length>2);
+  } catch(e) { console.warn('[Claude] JSON parse failed — using regex'); }
+  return regexExtract(refBlock);
+}
+
+// ════════════════════════════════════════════════════════════
+// §4 / §5 CLASSIFY TYPE
+// ════════════════════════════════════════════════════════════
+function classifyType(ref) {
   const raw  = (ref.raw   ||'').toLowerCase();
   const titl = (ref.title ||'').toLowerCase();
-  const all  = raw+' '+titl;
+  const all  = raw + ' ' + titl;
 
-  if (ref.isbn || /\bisbn\b/i.test(raw))  return 'book';
+  // Strong identifier signals first
+  if (ref.arxiv)                                    return 'preprint';
+  if (ref.pmid)                                     return 'journal';
+  if (ref.isbn || /\bisbn\b/i.test(raw))            return 'book';
+
   if (ref.doi) {
-    if (/\b(conf\.|conference|workshop|symposium|proceedings|proc\.|globecom|icc |infocom|sigchi|chi |aaai|neurips|cvpr|iclr|icml|wisee|ntms|giis|mwent|icsos)\b/i.test(all)) return 'conference';
+    if (/\b(conf\.|conference|workshop|symposium|proceedings|proc\.|globecom|icc |infocom|sigchi|chi |aaai|neurips|cvpr|iclr|icml|wisee|ntms|giis|mwent|icsos|aamas|asplos|hotmobile|spacechi|eucast)\b/i.test(all))
+      return 'conference';
     return 'journal';
   }
-  if (ref.url && !/\b(vol\.|volume\s+\d|no\.\s*\d|pp\.\s*\d|ieee|acm|nature|science|journal|transactions|letters|review|magazine|surveys|communications|networks|frontiers|symmetry|access)\b/i.test(all)) return 'web';
-  if (/\b(vol\.|volume\s+\d|no\.\s*\d|pp\.\s*\d|ieee|acm|nature|science|journal|transactions|letters|review|magazine|surveys|communications|networks|frontiers|symmetry|access)\b/i.test(all)) return 'journal';
-  if (/\b(conference|conf\.|workshop|symposium|proceedings|proc\.|in proceedings|globecom|infocom|wisee|ntms|giis|mwent|icsos|aamas|asplos|hotmobile|spacechi|eucast)\b/i.test(all)) return 'conference';
-  if (/\b(press|publisher|publishing|edition|artech|wiley|elsevier|mcgraw|oxford|cambridge|mit press|academic press|springer\s+new|free press|butterworth|institution of engineering)\b/i.test(all)) return 'book';
-  if (/\[online\]|available\s*:|accessed\s*:|rfc\s+\d{4}/i.test(raw)) return 'web';
-  if (/\b(bbc|cnn|nytimes|theguardian|forbes|zdnet|techcrunch|reuters|apnews|nationalgeographic|futurism\.com|space\.com|theconversation|pocket-lint|dentsu|abc\.net|datacenterknowledge|aaa\.org|revfine|thenextweb)\b/i.test(raw)) return 'news';
+
+  if (ref.url && !/\b(vol\.|volume|pp\.|journal|transactions|letters|review|magazine|surveys|ieee|acm|nature|science|frontiers|symmetry|access)\b/i.test(all))
+    return 'web';
+
+  if (/\b(vol\.|volume\s+\d|no\.\s*\d|pp\.\s*\d|ieee|acm|nature|science|journal|transactions|letters|review|magazine|surveys|communications|networks|frontiers|symmetry|access)\b/i.test(all))
+    return 'journal';
+
+  if (/\b(conference|conf\.|workshop|symposium|proceedings|proc\.|in proceedings|in proc\.)\b/i.test(all))
+    return 'conference';
+
+  if (/\b(press|publisher|publishing|edition|artech|wiley|elsevier|mcgraw|oxford|cambridge|mit press|academic press|springer\s+new|free press|butterworth|institution of engineering)\b/i.test(all))
+    return 'book';
+
+  if (/rfc\s+\d{4}|ietf|internet-draft/i.test(raw)) return 'standard';
+
+  if (/\[online\]|available\s*:|accessed\s*:/i.test(raw)) return 'web';
+
+  if (/\b(bbc|cnn|nytimes|theguardian|forbes|zdnet|techcrunch|reuters|apnews|nationalgeographic|futurism\.com|space\.com|theconversation|pocket-lint|dentsu|abc\.net|datacenterknowledge|revfine|thenextweb)\b/i.test(raw))
+    return 'news';
+
   return 'other';
 }
 
-// ── VERIFY ───────────────────────────────────────────────
-// No AbortSignal on any fetch() call.
-// The "Failed to fetch" errors you saw were from the claude.ai sandboxed
-// iframe blocking outbound requests. Open this file locally and it works.
-async function verifyRef(ref) {
-  const title = (ref.title||'').trim();
-  const doi   = ref.doi||'';
-
-  const [crR,oaR,ssR,sxR] = await Promise.allSettled([
-    searchCrossref(title, doi),
-    searchOpenAlex(title, doi),
-    searchSemantic(title, doi),
-    searchSearXNG(title, ref)
-  ]);
-
-  const srcs = {
-    crossref: crR.status==='fulfilled' ? crR.value : [],
-    openalex: oaR.status==='fulfilled' ? oaR.value : [],
-    semantic: ssR.status==='fulfilled' ? ssR.value : [],
-    searxng:  sxR.status==='fulfilled' ? sxR.value : []
-  };
-
-  const all = [...srcs.crossref,...srcs.openalex,...srcs.semantic,...srcs.searxng];
-  const hasAcademic = all.some(s=>s.isAcademic);
-  const hasAny      = all.length>0;
-  const issues      = validateRef(ref, all);
-
-  let status, confidence;
-  if      (hasAcademic && !issues.errors.length) { status='verified';   confidence=97; }
-  else if (hasAcademic)                           { status='verified';    confidence=80; }
-  else if (hasAny)                                { status='partial';    confidence=60; }
-  else if (issues.errors.some(e=>e.includes('Missing title'))) { status='incomplete'; confidence=0; }
-  else                                            { status='notfound';   confidence=0;  }
-
-  return { ref, srcs, all, status, confidence, issues };
+// ════════════════════════════════════════════════════════════
+// §5 NORMALIZE — canonicalize fields per spec
+// ════════════════════════════════════════════════════════════
+function normalizeRef(ref) {
+  const r = { ...ref };
+  // Strip tracking params from URLs
+  if (r.url) {
+    try {
+      const u = new URL(r.url);
+      ['utm_source','utm_medium','utm_campaign','fbclid','gclid'].forEach(p => u.searchParams.delete(p));
+      r.url = u.toString();
+    } catch(e) {}
+  }
+  // Normalize year to 4 digits
+  if (r.year) r.year = r.year.match(/\b(19|20)\d{2}\b/)?.[0] || r.year;
+  // Clean ISBN
+  if (r.isbn) r.isbn = r.isbn.replace(/[-\s]/g,'');
+  // Validate ISBN checksum (basic)
+  if (r.isbn && r.isbn.length===13) {
+    const digits = r.isbn.split('').map(Number);
+    const check = digits.slice(0,12).reduce((s,d,i)=>s+(i%2===0?d:d*3),0);
+    if ((10 - check%10)%10 !== digits[12]) r.isbn_invalid = true;
+  }
+  return r;
 }
 
-async function searchCrossref(title, doi) {
-  const out=[];
+// ════════════════════════════════════════════════════════════
+// §6-8 FULL PIPELINE per reference
+// SearchToolRouter → CandidateRetrieval → MatchAndRerank → Validate
+// ════════════════════════════════════════════════════════════
+async function runPipeline(ref) {
+  const title = (ref.title||'').trim();
+  const doi   = ref.doi||'';
+  const isbn  = ref.isbn||'';
+  const arxiv = ref.arxiv||'';
+  const url   = ref.url||'';
+
+  // §6 SearchToolRouter: route by identifier then type
+  // §12 Caching: check cache first
+  const cacheKey = doi||isbn||arxiv||url||(title.slice(0,60)+ref.year);
+  if (searchCache[cacheKey]) {
+    const cached = searchCache[cacheKey];
+    const issues = validateRef(ref, cached.all);
+    return { ref, ...cached, issues, fromCache: true };
+  }
+
+  // §7 Run all applicable connectors in parallel (multi-source)
+  const connectorPromises = [
+    connCrossref(title, doi, ref.year),        // §7 scholarly connector
+    connOpenAlex(title, doi, arxiv),           // §7 scholarly connector
+    connSemanticScholar(title, doi, arxiv),    // §7 scholarly connector
+    connSearXNG(title, ref),                   // §7 SearXNG connector
+  ];
+
+  // Add URL validation connector for web/news refs
+  if (url && (ref.type==='web'||ref.type==='news')) {
+    connectorPromises.push(connURLCheck(url));
+  }
+
+  const settled = await Promise.allSettled(connectorPromises);
+  const srcs = {
+    crossref: settled[0].status==='fulfilled' ? settled[0].value : [],
+    openalex: settled[1].status==='fulfilled' ? settled[1].value : [],
+    semantic: settled[2].status==='fulfilled' ? settled[2].value : [],
+    searxng:  settled[3].status==='fulfilled' ? settled[3].value : [],
+    urlcheck: settled[4]?.status==='fulfilled' ? settled[4].value : [],
+  };
+
+  const all = [...srcs.crossref,...srcs.openalex,...srcs.semantic,...srcs.searxng,...srcs.urlcheck];
+
+  // §8 MatchAndRerankTool: score candidates, two-phase
+  // Phase 1: fast filter (drop if title similarity < 10 AND no identifier match)
+  const filtered = all.filter(c => {
+    if (c.sim===100) return true; // exact identifier match
+    if (c.sim >= 10) return true; // basic title similarity
+    return false;
+  });
+
+  // Phase 2: rerank by combined score (§8)
+  const ranked = filtered.map(c => {
+    let score = c.sim||0;
+    if (c.sim===100) score += 50;  // exact identifier = near-certain
+    if (c.isAcademic) score += 20; // authoritative source bonus
+    // Year difference penalty
+    if (ref.year && c.year && ref.year !== c.year) {
+      const diff = Math.abs(parseInt(ref.year) - parseInt(c.year));
+      score -= diff * 5;
+    }
+    return { ...c, score };
+  }).sort((a,b) => b.score - a.score);
+
+  // §8 best candidate
+  const best = ranked[0];
+
+  // §9 Validate
+  const issues = validateRef(ref, ranked);
+
+  // §9 Determine status per spec:
+  // Verified / Partially Verified / Not Found / Likely Wrong / Needs Review
+  let status, confidence;
+  const hasExactMatch  = ranked.some(c => c.sim===100);
+  const hasStrongMatch = ranked.some(c => c.sim>=70 && c.isAcademic);
+  const hasFuzzyMatch  = ranked.some(c => c.sim>=30);
+  const hasAny         = ranked.length > 0;
+
+  if (hasExactMatch || (hasStrongMatch && !issues.errors.length)) {
+    status = 'verified'; confidence = hasExactMatch ? 98 : 93;
+  } else if (hasAny && !issues.errors.length) {
+    status = 'verified'; confidence = 80;
+  } else if (hasAny && issues.errors.length) {
+    // Check if year or author mismatches
+    if (issues.errors.some(e=>e.includes('mismatch')||e.includes('Wrong'))) {
+      status = 'likely_wrong'; confidence = 40;
+    } else if (hasFuzzyMatch && !hasStrongMatch) {
+      status = 'needs_review'; confidence = 55;
+    } else {
+      status = 'partially_verified'; confidence = 70;
+    }
+  } else {
+    status = 'not_found'; confidence = 0;
+  }
+
+  // Build result object (§12 store everything as JSON)
+  const result = {
+    ref, srcs, all: ranked, best,
+    status, confidence, issues,
+    // §10 canonical + suggested citation
+    canonical:   buildCanonical(best, ref),
+    suggested:   buildSuggested(ref, best, issues),
+    searchQueries: buildSearchQueries(ref), // §12 store queries made
+  };
+
+  // §12 Cache result
+  searchCache[cacheKey] = { srcs, all:ranked, best, status, confidence };
+
+  return result;
+}
+
+// ════════════════════════════════════════════════════════════
+// §7 CONNECTORS — common interface: search(query) → candidates[]
+// ════════════════════════════════════════════════════════════
+
+// Crossref connector
+async function connCrossref(title, doi, year) {
+  const out = [];
   try {
+    // §6 If DOI present: direct lookup (strongest path)
     if (doi) {
-      const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi));
+      const r = await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi));
       if (r.ok) {
-        const d=await r.json(); const w=d.message;
+        const d = await r.json(); const w = d.message;
         if (w?.title?.[0]) {
-          out.push({ isAcademic:true, db:'Crossref (DOI)', title:w.title[0],
-            url:w.URL||(w.DOI?'https://doi.org/'+w.DOI:''),
+          out.push(normalizeCandidate({
+            isAcademic:true, db:'Crossref', source:'crossref',
+            title:w.title[0], url:w.URL||(w.DOI?'https://doi.org/'+w.DOI:''),
             year:w.published?.['date-parts']?.[0]?.[0]?.toString()||'',
             authors:(w.author||[]).slice(0,3).map(a=>a.family||'').filter(Boolean).join(', '),
-            journal:w['container-title']?.[0]||'', doi:w.DOI||'', sim:100, type:'academic' });
+            journal:w['container-title']?.[0]||'', doi:w.DOI||'',
+            sim:100, type:'academic',
+            evidence_url: w.URL||(w.DOI?'https://doi.org/'+w.DOI:''),
+            retrieved_at: new Date().toISOString()
+          }));
           return out;
         }
       }
     }
-    const p=new URLSearchParams({'query.title':'"'+title.replace(/"/g,'').slice(0,110)+'"',rows:'5',select:'DOI,title,author,published,container-title,URL'});
-    const r2=await fetch('https://api.crossref.org/works?'+p);
+    // Title search
+    const params = new URLSearchParams({
+      'query.title':'"'+title.replace(/"/g,'').slice(0,110)+'"',
+      rows:'5', select:'DOI,title,author,published,container-title,URL'
+    });
+    if (year) params.set('filter','from-pub-date:'+(parseInt(year)-1)+',until-pub-date:'+(parseInt(year)+1));
+    const r2 = await fetch('https://api.crossref.org/works?'+params);
     if (!r2.ok) return out;
-    const d2=await r2.json();
+    const d2 = await r2.json();
     for (const w of (d2.message?.items||[]).slice(0,5)) {
       const wt=w.title?.[0]||''; const sim=titleSim(title,wt);
-      if (sim<15) continue;
-      out.push({ isAcademic:true, db:'Crossref', title:wt,
+      if (sim<10) continue;
+      out.push(normalizeCandidate({
+        isAcademic:true, db:'Crossref', source:'crossref', title:wt,
         url:w.URL||(w.DOI?'https://doi.org/'+w.DOI:''),
         year:w.published?.['date-parts']?.[0]?.[0]?.toString()||'',
         authors:(w.author||[]).slice(0,3).map(a=>a.family||'').filter(Boolean).join(', '),
-        journal:w['container-title']?.[0]||'', doi:w.DOI||'', sim, type:'academic' });
+        journal:w['container-title']?.[0]||'', doi:w.DOI||'',
+        sim, type:'academic',
+        evidence_url:w.URL||(w.DOI?'https://doi.org/'+w.DOI:''),
+        retrieved_at:new Date().toISOString()
+      }));
     }
-  } catch(e) { console.log('[Crossref]',e.message); }
+  } catch(e) { console.log('[Crossref]', e.message); }
   return out;
 }
 
-async function searchOpenAlex(title, doi) {
-  const out=[];
+// OpenAlex connector
+async function connOpenAlex(title, doi, arxiv) {
+  const out = [];
   try {
-    const url=doi
-      ?'https://api.openalex.org/works/https://doi.org/'+encodeURIComponent(doi)+'?select=title,doi,authorships,publication_year,primary_location,open_access'
-      :'https://api.openalex.org/works?search='+encodeURIComponent(title.slice(0,100))+'&per-page=5&select=title,doi,authorships,publication_year,primary_location,open_access';
-    const r=await fetch(url);
+    let url;
+    if (doi) url = 'https://api.openalex.org/works/https://doi.org/'+encodeURIComponent(doi)+'?select=title,doi,authorships,publication_year,primary_location,open_access';
+    else if (arxiv) url = 'https://api.openalex.org/works/https://arxiv.org/abs/'+encodeURIComponent(arxiv)+'?select=title,doi,authorships,publication_year,primary_location,open_access';
+    else url = 'https://api.openalex.org/works?search='+encodeURIComponent(title.slice(0,100))+'&per-page=5&select=title,doi,authorships,publication_year,primary_location,open_access';
+    const r = await fetch(url);
     if (!r.ok) return out;
-    const d=await r.json(); const items=d.results||(d.title?[d]:[]);
+    const d = await r.json();
+    const items = d.results||(d.title?[d]:[]);
     for (const w of items.slice(0,5)) {
-      const wt=w.title||''; const sim=doi?100:titleSim(title,wt);
-      if (sim<15) continue;
+      const wt=w.title||''; const sim=(doi||arxiv)?100:titleSim(title,wt);
+      if (sim<10) continue;
       const wdoi=(w.doi||'').replace('https://doi.org/','');
       const landUrl=w.primary_location?.landing_page_url||w.open_access?.oa_url||(wdoi?'https://doi.org/'+wdoi:'');
-      out.push({ isAcademic:true, db:'OpenAlex', title:wt, url:landUrl,
+      out.push(normalizeCandidate({
+        isAcademic:true, db:'OpenAlex', source:'openalex', title:wt, url:landUrl,
         year:w.publication_year?.toString()||'',
         authors:(w.authorships||[]).slice(0,3).map(a=>a.author?.display_name||'').filter(Boolean).join(', '),
-        journal:w.primary_location?.source?.display_name||'', doi:wdoi, sim, type:'academic' });
+        journal:w.primary_location?.source?.display_name||'', doi:wdoi,
+        sim, type:'academic', evidence_url:landUrl, retrieved_at:new Date().toISOString()
+      }));
     }
-  } catch(e) { console.log('[OpenAlex]',e.message); }
+  } catch(e) { console.log('[OpenAlex]', e.message); }
   return out;
 }
 
-async function searchSemantic(title, doi) {
-  const out=[];
+// Semantic Scholar connector
+async function connSemanticScholar(title, doi, arxiv) {
+  const out = [];
   try {
-    const url=doi
-      ?'https://api.semanticscholar.org/graph/v1/paper/DOI:'+encodeURIComponent(doi)+'?fields=title,authors,year,venue,externalIds,openAccessPdf,url'
-      :'https://api.semanticscholar.org/graph/v1/paper/search?query='+encodeURIComponent(title.slice(0,100))+'&limit=5&fields=title,authors,year,venue,externalIds,openAccessPdf,url';
-    const r=await fetch(url);
+    let url;
+    if (doi)   url = 'https://api.semanticscholar.org/graph/v1/paper/DOI:'+encodeURIComponent(doi)+'?fields=title,authors,year,venue,externalIds,openAccessPdf,url';
+    else if (arxiv) url = 'https://api.semanticscholar.org/graph/v1/paper/ARXIV:'+encodeURIComponent(arxiv)+'?fields=title,authors,year,venue,externalIds,openAccessPdf,url';
+    else url = 'https://api.semanticscholar.org/graph/v1/paper/search?query='+encodeURIComponent(title.slice(0,100))+'&limit=5&fields=title,authors,year,venue,externalIds,openAccessPdf,url';
+    const r = await fetch(url);
     if (!r.ok) return out;
-    const d=await r.json(); const items=d.data||(d.paperId?[d]:[]);
+    const d = await r.json();
+    const items = d.data||(d.paperId?[d]:[]);
     for (const w of items.slice(0,5)) {
-      const wt=w.title||''; const sim=doi?100:titleSim(title,wt);
-      if (sim<15) continue;
+      const wt=w.title||''; const sim=(doi||arxiv)?100:titleSim(title,wt);
+      if (sim<10) continue;
       const wdoi=w.externalIds?.DOI||'';
-      out.push({ isAcademic:true, db:'Semantic Scholar', title:wt,
-        url:w.openAccessPdf?.url||(wdoi?'https://doi.org/'+wdoi:'')||w.url||'',
+      const wurl=w.openAccessPdf?.url||(wdoi?'https://doi.org/'+wdoi:'')||w.url||'';
+      out.push(normalizeCandidate({
+        isAcademic:true, db:'Semantic Scholar', source:'semantic', title:wt, url:wurl,
         year:w.year?.toString()||'',
         authors:(w.authors||[]).slice(0,3).map(a=>a.name||'').filter(Boolean).join(', '),
-        journal:w.venue||'', doi:wdoi, sim, type:'academic' });
+        journal:w.venue||'', doi:wdoi, arxiv:w.externalIds?.ArXiv||'',
+        sim, type:'academic', evidence_url:wurl, retrieved_at:new Date().toISOString()
+      }));
     }
-  } catch(e) { console.log('[SemanticScholar]',e.message); }
+  } catch(e) { console.log('[SemanticScholar]', e.message); }
   return out;
 }
 
-async function searchSearXNG(title, ref) {
-  const base=getSearx(); if (!base) return [];
-  const out=[];
-  const exactQ='"'+title.replace(/"/g,'').slice(0,110)+'"';
-  const broadQ=[title.slice(0,80),ref.year||''].filter(Boolean).join(' ');
-  for (const q of [exactQ,broadQ]) {
+// SearXNG connector — §7 web search connector
+async function connSearXNG(title, ref) {
+  const base = getSearx();
+  if (!base) return [];
+  const out = [];
+  const exactQ = '"'+title.replace(/"/g,'').slice(0,110)+'"';
+  const broadQ = [title.slice(0,80), ref.year||''].filter(Boolean).join(' ');
+  for (const q of [exactQ, broadQ]) {
     try {
-      const r=await fetch(base+'/search?'+new URLSearchParams({q,format:'json',categories:'general',language:'en',safesearch:'0'}));
+      const r = await fetch(base+'/search?'+new URLSearchParams({q,format:'json',categories:'general',language:'en',safesearch:'0'}));
       if (!r.ok) { if(r.status===403) break; continue; }
-      const ct=r.headers.get('content-type')||''; if (!ct.includes('json')) break;
-      const d=await r.json(); if (!d.results?.length) continue;
+      const ct = r.headers.get('content-type')||'';
+      if (!ct.includes('json')) break;
+      const d = await r.json();
+      if (!d.results?.length) continue;
       for (const item of d.results.slice(0,6)) {
-        const t=classifyURL(item.url||'');
-        out.push({ isAcademic:t==='academic', db:'SearXNG',
+        const t = classifyURL(item.url||'');
+        out.push(normalizeCandidate({
+          isAcademic:t==='academic', db:'SearXNG', source:'searxng',
           title:(item.title||'').trim(), url:(item.url||'').trim(),
           snippet:(item.content||'').slice(0,200),
-          year:'',authors:'',journal:'', sim:titleSim(title,item.title||''), type:t });
+          year:'', authors:'', journal:'',
+          sim:titleSim(title, item.title||''), type:t,
+          evidence_url:(item.url||'').trim(),
+          retrieved_at:new Date().toISOString()
+        }));
       }
       if (out.length) break;
     } catch(e) { break; }
@@ -892,34 +1210,381 @@ async function searchSearXNG(title, ref) {
   return out;
 }
 
-// ── VALIDATION ───────────────────────────────────────────
-function validateRef(ref, found) {
-  const errors=[], warnings=[];
-  const best=found.sort((a,b)=>b.sim-a.sim)[0];
-  if (ref.type==='book') {
-    if (!ref.title)   errors.push('Missing title');
-    if (!ref.authors) warnings.push('Missing author');
-    if (!ref.year)    warnings.push('Missing year');
-    if (!ref.isbn&&!ref.publisher&&!/press|publisher|oxford|cambridge|springer|wiley|artech|institution of engineering/i.test(ref.raw||''))
-      warnings.push('Missing publisher or ISBN');
-  } else if (ref.type==='web') {
-    if (!ref.title) errors.push('Missing title');
-    if (!ref.url)   errors.push('Missing URL');
-    if (!ref.year)  warnings.push('Missing date');
-  } else {
-    if (!ref.title)   errors.push('Missing title');
-    if (!ref.authors) warnings.push('Missing authors');
-    if (!ref.year)    warnings.push('Missing year');
-    if (!ref.journal&&!ref.doi) warnings.push('Missing journal or DOI');
+// URL validity connector — §9 retrievability check
+async function connURLCheck(url) {
+  const out = [];
+  try {
+    // HEAD request to check if URL resolves
+    const r = await fetch(url, { method:'HEAD' });
+    out.push({
+      isAcademic: false, db:'URL Check', source:'urlcheck',
+      title: url, url,
+      httpStatus: r.status,
+      isAlive: r.ok || r.status===405, // 405 = Method Not Allowed but exists
+      redirected: r.redirected,
+      finalUrl: r.url,
+      sim: 0, type: classifyURL(url),
+      evidence_url: url,
+      retrieved_at: new Date().toISOString()
+    });
+  } catch(e) {
+    out.push({
+      isAcademic:false, db:'URL Check', source:'urlcheck',
+      title:url, url, httpStatus:0, isAlive:false,
+      error:e.message, sim:0, type:'web',
+      evidence_url:url, retrieved_at:new Date().toISOString()
+    });
   }
-  if (best?.year&&ref.year&&best.year!==ref.year) errors.push('Year mismatch — cited: '+ref.year+', found: '+best.year);
-  return { errors, warnings };
+  return out;
 }
 
-// ── UTILITIES ────────────────────────────────────────────
+// Normalize a candidate record to a standard shape (§7 normalize interface)
+function normalizeCandidate(c) {
+  return {
+    isAcademic:    c.isAcademic||false,
+    db:            c.db||'',
+    source:        c.source||'',
+    title:         (c.title||'').trim(),
+    authors:       c.authors||'',
+    year:          c.year||'',
+    journal:       c.journal||'',
+    doi:           c.doi||'',
+    arxiv:         c.arxiv||'',
+    url:           c.url||'',
+    snippet:       c.snippet||'',
+    sim:           c.sim||0,
+    type:          c.type||'web',
+    httpStatus:    c.httpStatus||null,
+    isAlive:       c.isAlive||null,
+    evidence_url:  c.evidence_url||c.url||'',
+    retrieved_at:  c.retrieved_at||'',
+  };
+}
+
+// ════════════════════════════════════════════════════════════
+// §9 VALIDATION — existence, completeness, accuracy
+// ════════════════════════════════════════════════════════════
+function validateRef(ref, candidates) {
+  const errors = [], warnings = [], info = [];
+  const best = candidates[0];
+
+  // §9 Completeness: required fields per type
+  if (ref.type === 'book') {
+    if (!ref.title)     errors.push('Missing: title');
+    if (!ref.authors)   warnings.push('Missing: author');
+    if (!ref.year)      warnings.push('Missing: year');
+    if (!ref.isbn && !ref.publisher && !/press|publisher|oxford|cambridge|springer|wiley|artech/i.test(ref.raw||''))
+      warnings.push('Missing: publisher or ISBN');
+    if (ref.isbn_invalid) errors.push('Invalid ISBN checksum');
+  } else if (ref.type === 'web' || ref.type === 'news') {
+    if (!ref.title)  errors.push('Missing: title');
+    if (!ref.url)    errors.push('Missing: URL');
+    if (!ref.year)   warnings.push('Missing: date');
+    // §9 Retrievability
+    const urlCheck = candidates.find(c=>c.source==='urlcheck');
+    if (urlCheck && !urlCheck.isAlive) {
+      warnings.push('URL appears unreachable (HTTP '+( urlCheck.httpStatus||'error')+')');
+      if (urlCheck.redirected) info.push('URL redirects to: '+urlCheck.finalUrl);
+    }
+  } else if (ref.type === 'preprint') {
+    if (!ref.title)   errors.push('Missing: title');
+    if (!ref.authors) warnings.push('Missing: authors');
+    if (!ref.year)    warnings.push('Missing: year');
+    if (!ref.arxiv && !ref.doi) warnings.push('Missing: arXiv ID or DOI');
+  } else {
+    // journal, conference, standard, other
+    if (!ref.title)   errors.push('Missing: title');
+    if (!ref.authors) warnings.push('Missing: authors');
+    if (!ref.year)    warnings.push('Missing: year');
+    if (!ref.journal && !ref.doi) warnings.push('Missing: journal/venue or DOI');
+  }
+
+  // §9 Accuracy: compare extracted vs canonical
+  if (best) {
+    // Year mismatch
+    if (best.year && ref.year && best.year !== ref.year) {
+      const diff = Math.abs(parseInt(best.year) - parseInt(ref.year));
+      if (diff <= 1) warnings.push('Year off by 1: cited '+ref.year+', found '+best.year);
+      else           errors.push('Year mismatch: cited '+ref.year+', found '+best.year);
+    }
+    // Title mismatch (major vs minor)
+    if (best.title && ref.title) {
+      const sim = titleSim(ref.title, best.title);
+      if (sim < 50 && sim > 10) warnings.push('Title differs from canonical: "'+best.title.slice(0,60)+'"');
+      else if (sim <= 10 && best.isAcademic) errors.push('Likely wrong — matched title very different');
+    }
+  }
+
+  // §12 Edge cases
+  if (ref.raw && /retract/i.test(ref.raw)) info.push('May be retracted — verify status');
+
+  return { errors, warnings, info };
+}
+
+// ════════════════════════════════════════════════════════════
+// §10 REPORT — build canonical + suggested citation
+// ════════════════════════════════════════════════════════════
+function buildCanonical(best, ref) {
+  if (!best || !best.title) return null;
+  const parts = [];
+  if (best.authors) parts.push(best.authors);
+  if (best.title)   parts.push('"'+best.title+'"');
+  if (best.journal) parts.push(best.journal);
+  if (best.year)    parts.push(best.year);
+  if (best.doi)     parts.push('DOI: '+best.doi);
+  else if (best.url) parts.push(best.url);
+  return parts.join(', ');
+}
+
+function buildSuggested(ref, best, issues) {
+  if (!issues.errors.length && !issues.warnings.length) return null; // already correct
+  const parts = [];
+  const auth  = (best?.authors  || ref.authors  || '[Authors]');
+  const title = (best?.title    || ref.title     || '[Title]');
+  const yr    = (best?.year     || ref.year      || '[Year]');
+  const jour  = (best?.journal  || ref.journal   || '');
+  const doi   = (best?.doi      || ref.doi       || '');
+  const url   = (best?.url      || ref.url       || '');
+
+  parts.push(auth + ', "' + title + '"');
+  if (jour) parts.push(jour);
+  parts.push(yr);
+  if (doi)  parts.push('DOI: '+doi);
+  else if (url) parts.push(url);
+  return parts.join(', ') + '.';
+}
+
+function buildSearchQueries(ref) {
+  const queries = [];
+  if (ref.doi)   queries.push({ type:'doi',   query: ref.doi });
+  if (ref.isbn)  queries.push({ type:'isbn',  query: ref.isbn });
+  if (ref.arxiv) queries.push({ type:'arxiv', query: ref.arxiv });
+  if (ref.title) queries.push({ type:'title', query: '"'+ref.title.slice(0,100)+'"' });
+  return queries;
+}
+
+// ════════════════════════════════════════════════════════════
+// §10 RENDER REPORT — human-auditable
+// ════════════════════════════════════════════════════════════
+function renderReport(parent, results) {
+  // Summary stats per spec §10
+  const total    = results.length;
+  const verified = results.filter(r=>r.status==='verified').length;
+  const partial  = results.filter(r=>r.status==='partially_verified').length;
+  const review   = results.filter(r=>r.status==='needs_review'||r.status==='likely_wrong').length;
+  const notfound = results.filter(r=>r.status==='not_found').length;
+
+  const pctV = total ? Math.round(verified/total*100) : 0;
+  const pctN = total ? Math.round(notfound/total*100) : 0;
+
+  // Aggregate recurring issues
+  const issueCounts = {};
+  results.forEach(r => {
+    r.issues.errors.forEach(e => { issueCounts[e] = (issueCounts[e]||0)+1; });
+    r.issues.warnings.forEach(w => { issueCounts[w] = (issueCounts[w]||0)+1; });
+  });
+  const topIssues = Object.entries(issueCounts).sort((a,b)=>b[1]-a[1]).slice(0,6);
+
+  const sumCard = mkEl('div','summary-card');
+  sumCard.innerHTML =
+    '<div class="sum-title">Verification Report — '+total+' references audited</div>' +
+    '<div class="sum-stats">' +
+      mkStatBox(pctV+'%', 'Verified',    'var(--green)') +
+      mkStatBox(partial,  'Partial',     'var(--blue)') +
+      mkStatBox(review,   'Needs Review','var(--purple)') +
+      mkStatBox(pctN+'%', 'Not Found',   'var(--red)') +
+    '</div>' +
+    (topIssues.length ? '<div class="sum-issues"><div class="issue-title">Top recurring issues</div>' +
+      topIssues.map(([issue, count]) => '<span class="issue-pill">'+esc(issue)+' ('+count+')</span>').join('') +
+    '</div>' : '');
+  parent.appendChild(sumCard);
+
+  // Category sections
+  const cats = [
+    { key:'journal',    icon:'📄', label:'Journal Articles'  },
+    { key:'conference', icon:'🎤', label:'Conference Papers' },
+    { key:'preprint',   icon:'📝', label:'Preprints (arXiv etc.)' },
+    { key:'book',       icon:'📚', label:'Books & Textbooks' },
+    { key:'web',        icon:'🔗', label:'Websites'          },
+    { key:'news',       icon:'📰', label:'News Articles'     },
+    { key:'standard',   icon:'📋', label:'Standards & RFCs'  },
+    { key:'other',      icon:'📎', label:'Other References'  },
+  ];
+
+  for (const cat of cats) {
+    const items = results.filter(r => (r.ref.type||'other') === cat.key);
+    if (!items.length) continue;
+    const sec = mkEl('div','catsec');
+    sec.innerHTML = '<div class="cathd"><span style="font-size:16px">'+cat.icon+'</span>' +
+      '<span class="catname">'+cat.label+'</span><span class="catct">'+items.length+'</span></div>';
+    const list = mkEl('div','rlist');
+    items.forEach(r => list.appendChild(makeCard(r)));
+    sec.appendChild(list);
+    parent.appendChild(sec);
+  }
+  scrollBot();
+}
+
+function mkStatBox(val, lbl, color) {
+  return '<div class="stat-box"><div class="stat-num" style="color:'+color+'">'+val+'</div><div class="stat-lbl">'+lbl+'</div></div>';
+}
+
+// ════════════════════════════════════════════════════════════
+// CARD BUILDER — §10 per-reference report
+// ════════════════════════════════════════════════════════════
+function makeCard(result) {
+  cardN++;
+  const id  = 'rc'+cardN;
+  const ref  = result.ref;
+  const status = result.status;
+
+  // Status label per spec §1: Verified / Partially Verified / Not Found / Likely Wrong / Needs Review
+  const statusMap = {
+    verified:           { lbl:'Verified ✓',      cls:'rs-verified',  col:'var(--green)'  },
+    partially_verified: { lbl:'Partially Verified',cls:'rs-partial',  col:'var(--blue)'   },
+    not_found:          { lbl:'Not Found',         cls:'rs-notfound', col:'var(--red)'    },
+    likely_wrong:       { lbl:'Likely Wrong',      cls:'rs-wrong',    col:'var(--yellow)' },
+    needs_review:       { lbl:'Needs Review',      cls:'rs-review',   col:'var(--purple)' },
+    incomplete:         { lbl:'Incomplete',        cls:'rs-incomplete',col:'var(--orange)'},
+  };
+  const st = statusMap[status] || statusMap.not_found;
+  const conf = result.confidence;
+  const dispT = (ref.num?'['+ref.num+'] ':'')+(ref.title||ref.raw||'').slice(0,115);
+  const meta = [ref.type, ref.year, ref.doi?'DOI':'', ref.arxiv?'arXiv':'', ref.isbn?'ISBN':''].filter(Boolean).join(' · ');
+
+  // §9 Completeness checklist
+  const checkFields = getRequiredFields(ref.type);
+  const checksHtml = checkFields.map(([field, label]) => {
+    const val = ref[field];
+    const cls = val ? 'chk-ok' : 'chk-miss';
+    const icon = val ? '✓' : '✗';
+    return '<span class="chk '+cls+'">'+icon+' '+label+'</span>';
+  }).join('');
+
+  // Extracted fields grid
+  const allFields = [
+    ['title','Title'],['authors','Authors'],['year','Year'],
+    ['journal','Journal'],['publisher','Publisher'],['doi','DOI'],
+    ['arxiv','arXiv'],['pmid','PMID'],['isbn','ISBN'],['url','URL'],
+    ['volume','Volume'],['issue','Issue'],['pages','Pages'],
+  ].filter(([k]) => ref[k]);
+
+  const fieldsHtml = allFields.map(([k,label]) =>
+    '<div class="frow"><span class="fk">'+label+'</span>' +
+    '<span class="fv ok" title="'+esc(ref[k])+'">'+esc(String(ref[k]).slice(0,45))+'</span></div>'
+  ).join('');
+
+  // Source count grid
+  const srcCounts = [
+    ['Crossref',         (result.srcs.crossref||[]).length],
+    ['OpenAlex',         (result.srcs.openalex||[]).length],
+    ['Semantic Scholar', (result.srcs.semantic||[]).length],
+    ['SearXNG',          (result.srcs.searxng||[]).length],
+    ['URL Check',        (result.srcs.urlcheck||[]).length],
+  ].map(([k,v]) => '<div class="frow"><span class="fk">'+k+'</span><span class="fv '+(v?'ok':'miss')+'">'+v+' result'+(v!==1?'s':'')+'</span></div>').join('');
+
+  // §10 Evidence section
+  const topCandidates = (result.all||[]).slice(0,5);
+  const evidenceHtml = topCandidates.length
+    ? topCandidates.map(c => {
+        const cls = { academic:'ev-academic', web:'ev-web', wiki:'ev-wiki', official:'ev-official', news:'ev-news' }[c.type]||'ev-web';
+        const label = c.db || c.type;
+        return '<div class="ev-item">' +
+          '<span class="ev-src '+cls+'">'+esc(label)+'</span>' +
+          '<div class="ev-body">' +
+            (c.url ? '<a class="ev-lnk" href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc((c.title||c.url).slice(0,90))+'</a>'
+                   : '<div class="ev-lnk" style="cursor:default">'+esc(c.title.slice(0,90))+'</div>') +
+            '<div class="ev-sub">'+esc([c.year, c.authors.slice(0,35), c.doi?'DOI:'+c.doi:''].filter(Boolean).join(' · '))+'</div>' +
+            (c.sim>0&&c.sim<100?'<div class="ev-sub">'+c.sim+'% title match</div>':'') +
+            (c.httpStatus?'<div class="ev-sub">HTTP '+c.httpStatus+(c.isAlive?' ✓':' ✗')+'</div>':'') +
+            (c.snippet?'<div class="ev-snip">'+esc(c.snippet.slice(0,120))+'</div>':'') +
+          '</div></div>';
+      }).join('')
+    : '<div class="no-evidence">No candidates found in any source.</div>';
+
+  // §10 Discrepancies
+  const iss = result.issues;
+  const discHtml = (iss.errors.length||iss.warnings.length||iss.info.length)
+    ? '<div class="discrepancies">' +
+        iss.errors.map(e   => '<div class="disc-row"><span class="disc-err">✗ </span>'+esc(e)+'</div>').join('') +
+        iss.warnings.map(w => '<div class="disc-row"><span class="disc-warn">⚠ </span>'+esc(w)+'</div>').join('') +
+        iss.info.map(i     => '<div class="disc-row"><span class="disc-info">ℹ </span>'+esc(i)+'</div>').join('') +
+      '</div>'
+    : '';
+
+  // §10 Raw + canonical + suggested citations
+  const rawHtml = ref.raw ? '<div class="canonical"><div class="can-lbl">Original Citation</div><div class="can-val raw">'+esc(ref.raw.slice(0,400))+'</div></div>' : '';
+  const canHtml = result.canonical ? '<div class="canonical"><div class="can-lbl">Canonical Match</div><div class="can-val">'+esc(result.canonical)+'</div></div>' : '';
+  const sugHtml = result.suggested ? '<div class="canonical"><div class="can-lbl">Suggested Correction</div><div class="can-val suggested">'+esc(result.suggested)+'</div></div>' : '';
+
+  // Search queries made (§12)
+  const qHtml = result.searchQueries?.length
+    ? '<div class="canonical"><div class="can-lbl">Search Queries Made</div><div class="can-val raw">'+
+        result.searchQueries.map(q=>'['+q.type+'] '+q.query).join('\n')+'</div></div>'
+    : '';
+
+  const card = document.createElement('div');
+  card.className = 'rc'; card.id = id;
+  card.innerHTML =
+    '<div class="rch" onclick="toggleCard(\''+id+'\')">' +
+      '<span class="rst '+st.cls+'">'+st.lbl+'</span>' +
+      '<div class="ri"><div class="rtit">'+esc(dispT)+'</div><div class="rmet">'+esc(meta)+'</div></div>' +
+      '<span class="rcnf" style="color:'+st.col+'">'+conf+'%</span>' +
+      '<span class="rchv">&#9660;</span>' +
+    '</div>' +
+    '<div class="rbody">' +
+
+      // §9 Completeness checklist
+      '<div class="card-sec"><div class="cs-hd">Completeness Check</div>' +
+        '<div class="checklist">'+checksHtml+'</div>' +
+      '</div>' +
+
+      // Fields + source counts
+      '<div class="card-sec" style="display:grid;grid-template-columns:1fr 1fr;">' +
+        '<div style="padding:8px 13px;border-right:1px solid var(--b)">' +
+          '<div style="font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;">Extracted Fields</div>' +
+          fieldsHtml +
+        '</div>' +
+        '<div style="padding:8px 13px">' +
+          '<div style="font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;">Sources Searched</div>' +
+          srcCounts +
+        '</div>' +
+      '</div>' +
+
+      // §10 Discrepancies
+      (discHtml ? '<div class="card-sec">'+discHtml+'</div>' : '') +
+
+      // §10 Evidence
+      '<div class="card-sec"><div class="cs-hd">Evidence ('+ topCandidates.length +' candidates)</div>' +
+        '<div class="evidence">'+evidenceHtml+'</div>' +
+      '</div>' +
+
+      // §10 Citations
+      '<div class="card-sec">' +
+        rawHtml + canHtml + sugHtml + qHtml +
+      '</div>' +
+
+    '</div>';
+  return card;
+}
+
+// Required fields per type for completeness check (§9)
+function getRequiredFields(type) {
+  if (type==='book')     return [['title','Title'],['authors','Author'],['year','Year'],['isbn','ISBN or Publisher']];
+  if (type==='web')      return [['title','Title'],['url','URL'],['year','Date']];
+  if (type==='news')     return [['title','Title'],['url','URL'],['year','Date'],['authors','Author']];
+  if (type==='preprint') return [['title','Title'],['authors','Authors'],['year','Year'],['arxiv','arXiv ID']];
+  if (type==='standard') return [['title','Title'],['year','Year']];
+  // journal, conference, other
+  return [['title','Title'],['authors','Authors'],['year','Year'],['journal','Venue or DOI']];
+}
+
+// ════════════════════════════════════════════════════════════
+// UTILITIES
+// ════════════════════════════════════════════════════════════
 function classifyURL(url) {
   if (!url) return 'web';
-  const u=url.toLowerCase();
+  const u = url.toLowerCase();
   if (/doi\.org|arxiv|pubmed|scholar\.google|researchgate|jstor|springer|wiley|elsevier|ieee\.org|acm\.org|nature\.com|sciencedirect|ncbi\.nlm|semanticscholar|crossref/.test(u)) return 'academic';
   if (/wikipedia/.test(u)) return 'wiki';
   if (/github|gitlab/.test(u)) return 'code';
@@ -927,148 +1592,20 @@ function classifyURL(url) {
   if (/reuters|bbc\.|nytimes|theguardian|cnn\.com|apnews|zdnet|techcrunch|space\.com|futurism\.com/.test(u)) return 'news';
   return 'web';
 }
+
+// §8 Jaccard similarity on words > 3 chars
 function titleSim(a, b) {
   if (!a||!b) return 0;
-  const cl=s=>new Set(s.toLowerCase().replace(/[^\w\s]/g,'').split(/\s+/).filter(w=>w.length>3));
-  const sa=cl(a),sb=cl(b); let inter=0;
+  const cl = s => new Set(s.toLowerCase().replace(/[^\w\s]/g,'').split(/\s+/).filter(w=>w.length>3));
+  const sa=cl(a), sb=cl(b); let inter=0;
   sa.forEach(w=>{if(sb.has(w))inter++;});
   const u=sa.size+sb.size-inter;
   return u>0?Math.round(inter/u*100):0;
 }
 
-// ── RENDER ───────────────────────────────────────────────
-function renderResults(parent, results) {
-  const v=results.filter(r=>r.status==='verified').length;
-  const p=results.filter(r=>r.status==='partial').length;
-  const inc=results.filter(r=>r.status==='incomplete').length;
-  const n=results.filter(r=>r.status==='notfound').length;
-
-  parent.appendChild(mkEl('div','sumrow',
-    '<div class="sc sc-a">'+results.length+' total</div>'+
-    (v?'<div class="sc sc-v">✓ '+v+' verified</div>':'')+
-    (p?'<div class="sc sc-p">~ '+p+' partial</div>':'')+
-    (inc?'<div class="sc sc-i">⚠ '+inc+' incomplete</div>':'')+
-    (n?'<div class="sc sc-n">✗ '+n+' not found</div>':'')
-  ));
-
-  const cats=[
-    {key:'journal',    icon:'📄',label:'Journal Articles'},
-    {key:'conference', icon:'🎤',label:'Conference Papers'},
-    {key:'book',       icon:'📚',label:'Books & Textbooks'},
-    {key:'web',        icon:'🔗',label:'Websites'},
-    {key:'news',       icon:'📰',label:'News Articles'},
-    {key:'other',      icon:'📋',label:'Other References'},
-  ];
-
-  for (const cat of cats) {
-    const items=results.filter(r=>(r.ref.type||'other')===cat.key);
-    if (!items.length) continue;
-    const sec=mkEl('div','catsec');
-    sec.innerHTML='<div class="cathd"><span style="font-size:16px">'+cat.icon+'</span><span class="catname">'+cat.label+'</span><span class="catct">'+items.length+'</span></div>';
-    const list=mkEl('div','rlist');
-    items.forEach(r=>list.appendChild(makeCard(r)));
-    sec.appendChild(list);
-    parent.appendChild(sec);
-  }
-  scrollBot();
-}
-
-function makeCard(result) {
-  cardN++;
-  const id=  'rc'+cardN;
-  const ref   = result.ref;
-  const isV   = result.status==='verified';
-  const isP   = result.status==='partial';
-  const isI   = result.status==='incomplete';
-  const conf  = result.confidence;
-
-  const stLabel=isV?'Verified ✓':isP?'Partial':isI?'Incomplete':'Not Found';
-  const stCls  =isV?'rs-v':isP?'rs-p':isI?'rs-i':'rs-n';
-  const cfCol  =isV?'var(--green)':isP?'var(--yellow)':isI?'var(--orange)':'var(--red)';
-  const dispT  =(ref.num?'['+ref.num+'] ':'')+(ref.title||ref.raw||'').slice(0,115);
-  const meta   =[ref.type,ref.year,ref.doi?'DOI':'',ref.isbn?'ISBN':''].filter(Boolean).join(' · ');
-
-  const fields=[
-    ['Title',     ref.title,     ref.title     ?'ok':'miss'],
-    ['Authors',   ref.authors,   ref.authors   ?'ok':'miss'],
-    ['Year',      ref.year,      ref.year      ?'ok':'miss'],
-    ['Journal',   ref.journal,   ref.journal   ?'ok':(ref.type==='journal'?'miss':'')],
-    ['Publisher', ref.publisher, ref.publisher ?'ok':(ref.type==='book'   ?'miss':'')],
-    ['DOI',       ref.doi,       ref.doi       ?'ok':''],
-    ['URL',       ref.url,       ref.url       ?'ok':(ref.type==='web'    ?'miss':'')],
-  ].filter(f=>f[1]||f[2]==='miss');
-
-  const fieldsHtml=fields.map(([k,v,c])=>
-    '<div class="drow"><span class="dk">'+k+'</span><span class="dv '+(c||'')+'" title="'+esc(v||'')+'">'+esc((v||'—').slice(0,42))+'</span></div>'
-  ).join('');
-
-  const srcCountHtml=
-    mkVrow('Crossref',         result.srcs.crossref.length,!!result.srcs.crossref.length)+
-    mkVrow('OpenAlex',         result.srcs.openalex.length,!!result.srcs.openalex.length)+
-    mkVrow('Semantic Scholar', result.srcs.semantic.length,!!result.srcs.semantic.length)+
-    mkVrow('SearXNG', getSearx()?result.srcs.searxng.length:'—', getSearx()?!!result.srcs.searxng.length:null);
-
-  const typeCls={academic:'st-ac',web:'st-wb',wiki:'st-wk',official:'st-of',news:'st-nw'};
-  const acadSrcs=[
-    ...result.srcs.crossref.map(s=>({...s,_db:'Crossref'})),
-    ...result.srcs.openalex.map(s=>({...s,_db:'OpenAlex'})),
-    ...result.srcs.semantic.map(s=>({...s,_db:'Semantic Scholar'})),
-  ];
-  let srcHtml='';
-  if (acadSrcs.length) srcHtml+=mkGrp('🎓','Academic Databases',acadSrcs.length,'var(--green)',acadSrcs,typeCls);
-  if (result.srcs.searxng.length) srcHtml+=mkGrp('🔍','SearXNG Web Search',result.srcs.searxng.length,'var(--blue)',result.srcs.searxng,typeCls);
-  if (!srcHtml) {
-    srcHtml='<div class="no-src">No results found.<br><small>Searched Crossref · OpenAlex · Semantic Scholar'+(getSearx()?' · SearXNG':' (open this file locally for API calls to work)')+'</small></div>';
-  }
-
-  const iss=result.issues;
-  const issHtml=(iss.errors.length||iss.warnings.length)
-    ?'<div class="issues">'+iss.errors.map(e=>'<div class="irow"><span class="ie">✗ </span>'+esc(e)+'</div>').join('')+iss.warnings.map(w=>'<div class="irow"><span class="iw">⚠ </span>'+esc(w)+'</div>').join('')+'</div>'
-    :'';
-
-  const card=document.createElement('div');
-  card.className='rc'; card.id=id;
-  card.innerHTML=
-    '<div class="rch" onclick="toggleCard(\''+id+'\')">' +
-      '<span class="rst '+stCls+'">'+stLabel+'</span>' +
-      '<div class="ri"><div class="rtit">'+esc(dispT)+'</div><div class="rmet">'+esc(meta)+'</div></div>' +
-      '<span class="rcnf" style="color:'+cfCol+'">'+conf+'%</span>' +
-      '<span class="rchv">&#9660;</span>' +
-    '</div>' +
-    '<div class="rbody">' +
-      '<div class="rgrid"><div class="rcol"><div class="rct">Extracted Fields</div>'+fieldsHtml+'</div><div class="rcol"><div class="rct">Sources Searched</div>'+srcCountHtml+'</div></div>' +
-      issHtml +
-      '<div class="src-sec"><div class="src-ttl">Links Found</div>'+srcHtml+'</div>' +
-      '<div class="rraw"><div class="rrawt">Original Citation</div><div class="rrawv">'+esc((ref.raw||'').slice(0,400))+'</div></div>' +
-    '</div>';
-  return card;
-}
-
-function mkGrp(icon,name,count,color,srcs,typeCls) {
-  const items=srcs.map(s=>{
-    const cls=typeCls[s.type]||'st-wb';
-    const db=s._db||s.db||'';
-    return '<div class="src-item"><span class="stag '+cls+'">'+esc(s.type||'web')+'</span>' +
-      '<div class="src-bd">' +
-        (s.url?'<a class="src-lnk" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc((s.title||s.url).slice(0,90))+'</a>'
-              :'<div class="src-lnk" style="cursor:default;color:var(--t)">'+esc((s.title||'').slice(0,90))+'</div>')+
-        '<div class="src-sub">'+esc(db+(s.year?' · '+s.year:'')+(s.authors?' · '+s.authors.slice(0,35):''))+'</div>'+
-        (s.url?'<div class="src-sub">'+esc(s.url.slice(0,75))+'</div>':'')+
-        (s.sim>0&&s.sim<100?'<div class="src-sub">'+s.sim+'% title match</div>':'')+
-        (s.snippet?'<div class="src-snp">'+esc(s.snippet.slice(0,130))+'</div>':'')+
-      '</div></div>';
-  }).join('');
-  return '<div class="src-grp"><div class="src-ghd"><span>'+icon+'</span><span>'+esc(name)+'</span><span class="src-gct" style="background:'+color+'22;color:'+color+'">'+count+'</span></div><div>'+items+'</div></div>';
-}
-
-function mkVrow(k,v,found) {
-  const cls=found===null?'':found?'ok':'miss';
-  const val=typeof v==='number'?(v+' result'+(v!==1?'s':'')):String(v);
-  return '<div class="drow"><span class="dk">'+esc(k)+'</span><span class="dv '+cls+'">'+esc(val)+'</span></div>';
-}
-function toggleCard(id) { document.getElementById(id).classList.toggle('open'); scrollBot(); }
-
-// ── DOM HELPERS ──────────────────────────────────────────
+// ════════════════════════════════════════════════════════════
+// DOM HELPERS
+// ════════════════════════════════════════════════════════════
 function mkEl(tag,cls,html) { const d=document.createElement(tag); d.className=cls; if(html)d.innerHTML=html; return d; }
 function addUserBubble(html) { const d=mkEl('div','msg msgu','<div class="ubub">'+html+'</div>'); document.getElementById('chat').appendChild(d); scrollBot(); }
 function addAIMsg() { const d=mkEl('div','msg msgai','<div class="av">R</div><div class="aib"><div class="ain">RefCheckAI</div></div>'); document.getElementById('chat').appendChild(d); scrollBot(); return d; }
@@ -1085,14 +1622,53 @@ function addProg(parent,total) {
   );
   parent.appendChild(d); scrollBot(); return d;
 }
+
+// §11 Pipeline steps visualizer
+function addPipeline(parent) {
+  const steps = [
+    '①  ExtractReferencesTool — bibliography + inline + URLs',
+    '②  ClassifyReferenceTool — type detection',
+    '③  ParseReferenceTool — regex + LLM normalization',
+    '④  SearchToolRouter → CandidateRetrievalTools',
+    '⑤  ValidateTool — existence, completeness, accuracy',
+    '⑥  ReportWriterTool — audit report',
+  ];
+  const d = mkEl('div','pipeline');
+  d.innerHTML = '<div class="pipe-title">Pipeline</div>' +
+    '<div class="pipe-steps">' +
+    steps.map((s,i) => '<div class="pipe-step" id="ps-'+i+'">' +
+      '<div class="ps-icon ps-wait" id="psi-'+i+'">'+( i+1)+'</div>' +
+      '<div class="ps-label" id="psl-'+i+'">'+s+'</div>' +
+    '</div>').join('') +
+    '</div>';
+  parent.appendChild(d); scrollBot(); return d;
+}
+function setPipeStep(pipeline, idx, state, label) {
+  const icon = pipeline.querySelector('#psi-'+idx);
+  const lbl  = pipeline.querySelector('#psl-'+idx);
+  if (!icon||!lbl) return;
+  icon.className = 'ps-icon ps-'+state;
+  icon.textContent = state==='done'?'✓':state==='err'?'✗':(idx+1);
+  lbl.className = 'ps-label '+(state==='done'?'done':state==='active'?'active':'');
+  lbl.textContent = label;
+  scrollBot();
+}
+
+function toggleCard(id) { document.getElementById(id).classList.toggle('open'); scrollBot(); }
+
 function finish(results) {
-  const s=sessions.find(x=>x.id===currentId);
-  if(s){s.v=results.filter(r=>r.status==='verified').length;s.p=results.filter(r=>r.status==='partial').length;s.n=results.filter(r=>r.status==='notfound').length;saveS();renderSidebar();}
+  const s = sessions.find(x=>x.id===currentId);
+  if (s) {
+    s.v = results.filter(r=>r.status==='verified').length;
+    s.r = results.filter(r=>['partially_verified','needs_review','likely_wrong'].includes(r.status)).length;
+    s.n = results.filter(r=>r.status==='not_found').length;
+    saveS(); renderSidebar();
+  }
   saveHTML();
 }
 function saveHTML() { const s=sessions.find(x=>x.id===currentId); if(s){s.html=document.getElementById('chat').innerHTML;saveS();} }
 
-// ── INIT ─────────────────────────────────────────────────
+// ── INIT ──
 renderSidebar();
 renderBanners();
 if (!getKey()) setTimeout(openSettings, 400);
